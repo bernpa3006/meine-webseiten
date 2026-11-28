@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sommerferien 2027</title>
+<meta name="description" content="Sommerferien 2027: Plan A Südfrankreich, Plan B Ligurien. Preise, Bilder und Details zu sieben Campingplätzen.">
+<meta name="theme-color" content="#F8F0C4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --butter:#F8F0C4;--paper:#FDFCF6;--navy:#1F2B66;--ink:#2C3560;--muted:#5C6490;
+  --coral:#EE7A52;--pink:#F3A3C0;--teal:#4DB8A6;--sun:#F6C544;--line:#E6E0B8;
+  --good:#1F6F59;--good-bg:#DDF1E9;--bad:#B63F2E;--bad-bg:#FBE3DD;--warn:#7A5A00;--warn-bg:#FFF0C2;--mute-bg:#ECEAF3;
+  --font:"Figtree","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--navy);text-underline-offset:3px}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Hero */
+.hero{background:var(--butter);padding:calc(30px + env(safe-area-inset-top)) 0 30px;position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.eyebrow{font:700 13px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.hero .eyebrow{display:block;margin:2px 0 14px 46px}
+.burst{position:absolute;left:18px;top:-6px;width:34px;height:34px;stroke:var(--navy);fill:none;stroke-width:2.6;stroke-linecap:round}
+.cloud{display:none;position:absolute;right:18px;top:-2px;width:86px;height:43px;stroke:var(--navy);fill:none;stroke-width:2.4;stroke-linejoin:round;opacity:.9}
+h1{font:800 clamp(38px,11vw,64px)/1.03 var(--font);color:var(--navy);letter-spacing:-.02em;text-wrap:balance}
+.lead{margin-top:14px;font-size:18px;line-height:1.45;max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:6px 14px 6px 8px;font-weight:700;font-size:15px;color:var(--navy)}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.jump a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+.jump a:nth-child(2){background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Badges, Pills */
+.badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font:700 15px/1 var(--font);color:var(--navy);flex:none}
+.badge.sm{width:22px;height:22px;font-size:12px}
+.badge.a{background:var(--coral)}.badge.b{background:var(--teal)}.badge.c{background:var(--pink)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13.5px;font-weight:700;line-height:1.4;white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.mute{background:var(--mute-bg);color:var(--muted)}
+.pill:empty{display:none}
+
+/* Familien-Auswahl */
+.picker{position:sticky;top:0;z-index:30;background:rgba(253,252,246,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line);padding:8px 0 6px;padding-top:calc(8px + env(safe-area-inset-top))}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 8px;background:#fff;border:2px solid var(--line);border-radius:14px;text-align:left;transition:background .15s,border-color .15s}
+.seg button .bt{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.seg button b{font-size:15px;color:var(--navy)}
+.seg button small{font-size:12px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.seg button[aria-pressed="true"] b,.seg button[aria-pressed="true"] small{color:#fff}
+.picker-l{font-size:13px;color:var(--muted);margin-top:5px;text-align:center}
+
+/* Sektionen */
+.sec{padding:34px 0 18px;scroll-margin-top:110px}
+.sec.alt{background:#F7F4E1}
+.sec-h{margin-bottom:18px}
+.sec-h .eyebrow{display:block;margin-bottom:6px;color:var(--coral);filter:brightness(.8)}
+h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacing:-.01em}
+.sub-h{font:800 22px/1.2 var(--font);color:var(--navy);margin:30px 0 14px}
+.note{font-size:14.5px;line-height:1.5;color:var(--muted);margin-top:12px}
+.small{font-size:15px;color:var(--muted)}
+
+/* Uebersichtskarten */
+.ovs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.ov{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px 18px 14px}
+.ov-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ov h3,.camp h3{font:800 21px/1.2 var(--font);color:var(--navy)}
+.ov h3 a{text-decoration:none}
+.sub{font-size:15px;color:var(--muted);margin-top:2px}
+.price{text-align:right;flex:none}
+.price b{font:800 30px/1 var(--font);color:var(--navy);font-variant-numeric:tabular-nums}
+.price small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.bar{height:10px;border-radius:99px;background:var(--mute-bg);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--navy);transition:width .35s ease}
+.bar i.over{background:var(--bad)}
+.bar-l{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.meta dt{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.meta dd{font-size:15.5px;line-height:1.3;color:var(--ink);margin-top:1px}
+.more{display:flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;font-weight:700;color:var(--navy);text-decoration:none}
+.more svg,.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.more svg{transform:rotate(90deg)}
+
+/* Termine */
+.card-in{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
+.card-in h4{font:800 18px/1.2 var(--font);color:var(--navy);margin-bottom:6px}
+.dates-card{scroll-margin-top:110px;margin-top:22px;background:var(--butter);border-color:var(--butter)}
+.dates-card .small{color:var(--ink)}
+.dates{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 4px}
+.dates button{min-height:52px;padding:6px 14px;background:#fff;border:2px solid transparent;border-radius:14px;text-align:left;display:flex;flex-direction:column;line-height:1.2}
+.dates button b{font-size:15.5px;color:var(--navy)}
+.dates button small{font-size:13px;color:var(--muted)}
+.dates button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.dates button[aria-pressed="true"] b,.dates button[aria-pressed="true"] small{color:#fff}
+.dlist{margin-top:8px;background:#fff;border-radius:14px;padding:2px 14px}
+.dates-card .note{color:#4a5078}
+
+/* Listen mit Preis rechts */
+.units{list-style:none}
+.unit,.drow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.unit:first-child,.drow:first-child{border-top:0}
+.u-main{min-width:0}
+.u-main b{display:block;font-size:16.5px;line-height:1.25;color:var(--navy)}
+.u-main small{display:block;font-size:14px;color:var(--muted);line-height:1.3;margin-top:1px}
+.u-main a{text-decoration:none}
+.u-side{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;text-align:right}
+.u-side b{font:800 19px/1.1 var(--font);color:var(--navy);font-variant-numeric:tabular-nums}
+.unit .badge{margin-right:2px;vertical-align:1px}
+.sel{background:var(--warn-bg);margin:0 -14px;padding-left:14px;padding-right:14px;border-radius:10px}
+
+/* Platz-Details */
+.camps{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.camp,.ov,.card-in{min-width:0}
+.camp{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px 16px 20px;scroll-margin-top:110px}
+.camp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.tag-plan{flex:none;background:var(--butter);color:var(--navy);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+.banner{margin:0 0 12px}
+.banner .zoom,.gal .zoom{display:block;width:100%;padding:0;border:0;background:var(--mute-bg);border-radius:14px;overflow:hidden;line-height:0}
+.banner img{width:100%;height:auto;object-fit:cover;aspect-ratio:548/215;border-radius:14px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
+.gal figure{flex:0 0 var(--w,300px);width:var(--w,300px);max-width:82vw;scroll-snap-align:start;min-width:0;border-radius:16px;padding:6px;border:2px solid transparent;transition:background .2s,border-color .2s}
+.gal figure.sel{background:var(--warn-bg);border-color:var(--coral);margin:0}
+.gal img{width:100%;height:auto}
+.gal figcaption{font-size:14.5px;line-height:1.35;color:var(--muted);margin-top:8px}
+.gal figcaption b{color:var(--navy)}
+.gal figcaption .badge{margin-right:2px;vertical-align:1px}
+.hint-sw{font-size:13px;color:var(--muted);margin:2px 0 14px}
+.kv{border-top:1px solid var(--line)}
+.kv .r{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv dt{font-weight:700;color:var(--navy);font-size:15.5px}
+.kv dd{font-size:16px;line-height:1.4}
+.kv dd a{font-size:14.5px}
+.camp .note{margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;background:var(--navy);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;border:2px solid var(--navy)}
+.btn.alt{background:#fff;color:var(--navy)}
+
+/* Fuss */
+.foot{background:var(--butter);padding:22px 0 calc(26px + env(safe-area-inset-bottom));margin-top:0}
+.foot .wrap{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.foot p{font-size:14.5px;color:var(--navy)}
+.totop{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* Vollbild */
+.lb{position:fixed;inset:0;z-index:100;background:#0E1230;display:flex;align-items:center;justify-content:center;padding:56px 12px 28px}
+.lb[hidden]{display:none}
+.lb-f{display:flex;flex-direction:column;align-items:center;max-width:100%;max-height:100%;min-width:0}
+.lb-f img{height:auto;max-height:70vh;max-width:100%;object-fit:contain;border-radius:12px;background:#222}
+.lb-f figcaption{color:#fff;text-align:center;font-size:15.5px;line-height:1.4;margin-top:12px;max-width:34em}
+.lb-f figcaption .badge{margin-right:4px;vertical-align:1px}
+.lb-x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:32px;line-height:1}
+.lb-n{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;z-index:2}
+.lb-n svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lb-prev{left:6px}.lb-next{right:6px}
+.lb-n[hidden]{display:none}
+
+/* Tablet und Desktop */
+@media (min-width:720px){
+  .wrap{padding:0 28px}
+  .hero{padding-top:44px;padding-bottom:44px}
+  .burst{left:28px;width:42px;height:42px}
+  .hero .eyebrow{margin-left:58px;margin-top:10px}
+  .cloud{display:block;right:28px;width:130px;height:65px}
+  .ovs{grid-template-columns:repeat(2,1fr)}
+  .ovs .ov:last-child:nth-child(odd){grid-column:1/-1}
+  .camp{padding:24px 24px 26px}
+  .gal{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+  .gal figure{flex:0 0 calc(33.333% - 8px);width:auto;max-width:none}
+  .gal figure:only-child{flex-basis:340px}
+  .hint-sw{display:none}
+  .banner img{max-height:300px}
+  .seg{max-width:560px;margin:0 auto}
+  .dates{grid-template-columns:repeat(4,1fr)}
+  .sel{margin:0 -14px}
+}
+@media (min-width:1000px){
+  .ovs{grid-template-columns:repeat(3,1fr)}
+  .ovs .ov:last-child:nth-child(odd){grid-column:auto}
+  .ovs:has(.ov:nth-child(4)){grid-template-columns:repeat(2,1fr)}
+}
+
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <svg class="burst" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 4 L24 22 M22 3 L30 18 M3 20 L18 30 M34 6 L36 14 M4 36 L12 38"/></svg>
+    <svg class="cloud" viewBox="0 0 120 60" aria-hidden="true"><path d="M26 52 C10 52 6 34 22 31 C20 14 42 6 54 18 C62 4 88 8 90 28 C108 26 114 50 96 52 Z"/></svg>
+    <p class="eyebrow">Familienferien, Stand 28.11.2026</p>
+    <h1>Sommerferien 2027</h1>
+    <p class="lead">Zwei Pläne für 14 Nächte vom 24.07. bis 07.08.2027: Südfrankreich oder Ligurien. Sieben Plätze, drei Familien, Budget 4'200 CHF je Familie.</p>
+    <div class="chips">
+      <span class="chip"><span class="badge sm a">A</span>2 Erw. + 1 Kind</span>
+      <span class="chip"><span class="badge sm b">B</span>2 Erw. + 2 Kinder</span>
+      <span class="chip"><span class="badge sm c">C</span>2 Erw. + 3 Kinder</span>
+    </div>
+    <nav class="jump" aria-label="Schnellzugriff">
+      <a href="#plan-a">Plan A: Südfrankreich</a>
+      <a href="#plan-b">Plan B: Ligurien</a>
+    </nav>
+  </div>
+</header>
+
+<div class="picker" id="picker">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Familie wählen">
+      <button type="button" data-fam-btn="A" aria-pressed="true"><span class="badge a">A</span><span class="bt"><b>3 Pers.</b><small>2 Erw. + 1 Kind</small></span></button>
+      <button type="button" data-fam-btn="B" aria-pressed="false"><span class="badge b">B</span><span class="bt"><b>4 Pers.</b><small>2 Erw. + 2 Kinder</small></span></button>
+      <button type="button" data-fam-btn="C" aria-pressed="false"><span class="badge c">C</span><span class="bt"><b>5 Pers.</b><small>2 Erw. + 3 Kinder</small></span></button>
+    </div>
+    <p class="picker-l" id="famlabel" aria-live="polite">Preise für Familie A in CHF, 14 Nächte</p>
+  </div>
+</div>
+
+<main>
+<section class="sec" id="plan-a">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow">Plan A</span><h2>Südfrankreich</h2></div>
+    <div class="ovs">
+      <article class="ov" data-a="2840" data-b="3270" data-c="3610">
+  <div class="ov-top">
+    <div><h3><a href="#farret">Le Club Farret</a></h3><p class="sub">Vias Plage, 5 Sterne</p></div>
+    <div class="price"><b><span class="pv">2'840</span></b><small>CHF, 14 Nächte</small></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i style="width:67.6%"></i></div>
+  <div class="bar-l"><span class="pill good puf">Puffer 1'360</span><span class="bud">Budget 4'200</span></div>
+  <dl class="meta">
+    <div><dt>Strand</dt><dd>Direkt, Sand</dd></div>
+    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
+    <div><dt>HolidayCheck</dt><dd>5,9 / 6 (21 Bewertungen)</dd></div>
+    <div><dt>Verfügbar</dt><dd>Casa, Coco: wenige frei</dd></div>
+  </dl>
+  <a class="more" href="#farret">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</article><article class="ov" data-a="3450" data-b="3580" data-c="3840">
+  <div class="ov-top">
+    <div><h3><a href="#sablons">Les Sablons</a></h3><p class="sub">Portiragnes Plage, 5 Sterne</p></div>
+    <div class="price"><b><span class="pv">3'450</span></b><small>CHF, 14 Nächte</small></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i style="width:82.1%"></i></div>
+  <div class="bar-l"><span class="pill good puf">Puffer 750</span><span class="bud">Budget 4'200</span></div>
+  <dl class="meta">
+    <div><dt>Strand</dt><dd>Direkt, Sand</dd></div>
+    <div><dt>Fahrt ab Bern</dt><dd>7,5 h</dd></div>
+    <div><dt>HolidayCheck</dt><dd>5,5 / 6 (35 Bewertungen)</dd></div>
+    <div><dt>Verfügbar</dt><dd>Alle 3 Typen frei</dd></div>
+  </dl>
+  <a class="more" href="#sablons">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</article><article class="ov" data-a="2600" data-b="2810" data-c="2970">
+  <div class="ov-top">
+    <div><h3><a href="#saintececile">Domaine Sainte Cécile</a></h3><p class="sub">bei Vias, 4 Sterne</p></div>
+    <div class="price"><b><span class="pv">2'600</span></b><small>CHF, 14 Nächte</small></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i style="width:61.9%"></i></div>
+  <div class="bar-l"><span class="pill good puf">Puffer 1'600</span><span class="bud">Budget 4'200</span></div>
+  <dl class="meta">
+    <div><dt>Strand</dt><dd>500 m zu Fuss</dd></div>
+    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
+    <div><dt>HolidayCheck</dt><dd>Kein Eintrag</dd></div>
+    <div><dt>Verfügbar</dt><dd>Florès: wenige frei</dd></div>
+  </dl>
+  <a class="more" href="#saintececile">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</article>
+    </div>
+    <p class="note">Preis in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), ohne Kurtaxe und Extras. Preise am 28.11.2026 bei den Anbietern abgelesen. HolidayCheck: Note von 1 bis 6 (6 ist am besten). Fahrzeiten geschätzt. Nicht mehr dabei: Sérignan Plage (ab 4'920 CHF pro Einheit) und Le Brasilia (über 8 h, online keine Preise).</p>
+
+    <div class="card-in dates-card" id="termine">
+      <h4>Frühere Termine</h4>
+      <p class="small">Früher ist günstiger. Termin wählen, die Preise gelten für die oben gewählte Familie.</p>
+      <div class="dates" role="group" aria-label="Termin wählen">
+        <button type="button" data-d="0" aria-pressed="false"><b>Sa 03.07.</b><small>bis 17.07.</small></button>
+        <button type="button" data-d="1" aria-pressed="false"><b>Sa 10.07.</b><small>bis 24.07.</small></button>
+        <button type="button" data-d="2" aria-pressed="false"><b>Sa 17.07.</b><small>bis 31.07.</small></button>
+        <button type="button" data-d="3" aria-pressed="true"><b>Sa 24.07.</b><small>bis 07.08.</small></button>
+      </div>
+      <ul class="units dlist"><li class="drow" data-a="2470,2670,2790,2840" data-b="2840,3060,3200,3270" data-c="3120,3370,3530,3610">
+  <div class="u-main"><b><a href="#farret">Le Club Farret</a></b><small>Casa, Jungle, Coco/Nubeo</small></div>
+  <div class="u-side"><b><span class="dv">0</span></b><span class="pill dsave"></span></div>
+</li><li class="drow" data-a="2670,3060,3220,3450" data-b="2770,3190,3350,3580" data-c="3060,3450,3610,3840">
+  <div class="u-main"><b><a href="#sablons">Les Sablons</a></b><small>MH Confort 4, Plus 4, Confort 6</small></div>
+  <div class="u-side"><b><span class="dv">0</span></b><span class="pill dsave"></span></div>
+</li><li class="drow" data-a="2130,2490,2700,2600" data-b="2130,2490,2700,2810" data-c="2250,2630,2850,2970">
+  <div class="u-main"><b><a href="#saintececile">Domaine Sainte Cécile</a></b><small>Pop Art, Pop Art, Florès</small></div>
+  <div class="u-side"><b><span class="dv">0</span></b><span class="pill dsave"></span></div>
+</li></ul>
+      <p class="note">Preis in CHF pro Familie für 14 Nächte, ohne Kurtaxe. Farret C: 03.07. Coco, Nubeo oder Uma (3 Zi), 10.07. Uma oder Nubeo, 17.07. Nubeo. Sainte Cécile: A und B bei den früheren Terminen Pop Art (Lodge nur am 24.07. frei).</p>
+    </div>
+
+    <h3 class="sub-h">Die Plätze im Detail</h3>
+    <div class="camps">
+      <article class="camp" id="farret" data-gallery>
+  <header class="camp-h"><div><h3>Le Club Farret</h3><p class="sub">Vias Plage, 5 Sterne</p></div><span class="tag-plan">Plan A</span></header>
+  <div class="banner"><button class="zoom" type="button" aria-label="Pool und Cottages im Club Farret gross anzeigen"><img src="img/00.jpg" width="548" height="215" alt="Pool und Cottages im Club Farret" loading="lazy" decoding="async"></button></div>
+  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Le Club Farret"><figure style="--w:270px" data-fam="A"><button class="zoom" type="button" aria-label="Casa Beach gross anzeigen"><img src="img/01.jpg" width="267" height="182" alt="Casa Beach" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Casa Beach</b><br>2 Zi, 4/6 Pers.<br>CHF 2&#x27;840, wenige frei</figcaption></figure><figure style="--w:270px" data-fam="B"><button class="zoom" type="button" aria-label="Jungle Beach gross anzeigen"><img src="img/02.jpg" width="267" height="182" alt="Jungle Beach" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Jungle Beach</b><br>28 m², 2 Zi<br>CHF 3&#x27;270</figcaption></figure><figure style="--w:270px" data-fam="C"><button class="zoom" type="button" aria-label="Coco Beach gross anzeigen"><img src="img/03.jpg" width="268" height="182" alt="Coco Beach" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>Coco Beach</b><br>26 m², 2 Zi<br>CHF 3&#x27;610, wenige frei</figcaption></figure></div>
+  <p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
+  <dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, 8.7/10 (3'747 Bewertungen), offen 08.04. bis 26.09.</dd></div><div class="r"><dt>Strand</dt><dd>Direkter Zugang</dd></div><div class="r"><dt>Wasser</dt><dd>3 Badebereiche, Aquadôme mit Rutschen</dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclubs von Babies bis Teens</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Bar, Imbiss, Bäckerei, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,9 / 6</b>, 21 Bewertungen, 98 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-vias/cf30fd0b-f2e3-3e80-ac01-64f38730472f" target="_blank" rel="noopener noreferrer">Ort Vias Ø 5,1 / 6</a></dd></div></dl>
+  
+  <p class="note">Für C mit 3 Zimmern: Pirates, 31 m², CHF 3'890, wenige frei. Frühere Termine ab 03.07. sind rund 13 % günstiger.</p>
+  <div class="links"><a class="btn" href="https://www.yellohvillage.de/camping/le_club_farret" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.yellohvillage.de/camping/le_club_farret/unsere_mietunterkuenfte?date_start=24/07/2027&amp;date_end=07/08/2027&amp;hebergement=rental&amp;nb_personnes=5" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-le-club-farret-yelloh-village/c2395f96-d045-37d2-92ff-6f7ed3991db5" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</article><article class="camp" id="sablons" data-gallery>
+  <header class="camp-h"><div><h3>Les Sablons</h3><p class="sub">Portiragnes Plage, 5 Sterne</p></div><span class="tag-plan">Plan A</span></header>
+  
+  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Les Sablons"><figure style="--w:340px" data-fam="A"><button class="zoom" type="button" aria-label="Mobilheim Confort 4 Personen gross anzeigen"><img src="img/04.jpg" width="486" height="354" alt="Mobilheim Confort 4 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>MH Confort</b><br>20 m², 2 Zi, 4 Pers.<br>CHF 3&#x27;450</figcaption></figure><figure style="--w:340px" data-fam="B"><button class="zoom" type="button" aria-label="Mobilheim Confort Plus 4 Personen gross anzeigen"><img src="img/05.jpg" width="486" height="354" alt="Mobilheim Confort Plus 4 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>MH Confort Plus</b><br>24 m², 2 Zi, 4 Pers.<br>CHF 3&#x27;580</figcaption></figure><figure style="--w:340px" data-fam="C"><button class="zoom" type="button" aria-label="Mobilheim Confort 6 Personen gross anzeigen"><img src="img/06.jpg" width="486" height="354" alt="Mobilheim Confort 6 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>MH Confort</b><br>30 m², 3 Zi, 6 Pers.<br>CHF 3&#x27;840</figcaption></figure></div>
+  <p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
+  <dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, 9.0/10 (368 Bewertungen), offen 31.03. bis 01.10.</dd></div><div class="r"><dt>Strand</dt><dd>Direkter Zugang, feiner Sand</dd></div><div class="r"><dt>Wasser</dt><dd>Wasserpark mit Rutsche, beheizte Pools innen und aussen</dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclub und Teenclub</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Bar, Laden, Brotdepot. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,5 / 6</b>, 35 Bewertungen, 100 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-portiragnes-plage/a5749f8d-bd4b-3204-b599-7cc813027e3e" target="_blank" rel="noopener noreferrer">Ort Portiragnes Plage Ø 5,1 / 6</a></dd></div></dl>
+  <div class="card-in"><h4>Weitere Einheiten im Budget</h4><ul class="units"><li class="unit"><div class="u-main"><b>MH Prestige</b><small>26 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'840</b><span class="pill good">Puffer 360</span></div></li><li class="unit"><div class="u-main"><b>Chalet Confort</b><small>34 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'910</b><span class="pill good">Puffer 290</span></div></li><li class="unit"><div class="u-main"><b>MH Confort Plus</b><small>27 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>4'150</b><span class="pill good">Puffer 50</span></div></li></ul></div>
+  <p class="note">Alle mit Klimaanlage, 14 Nächte 24.07. bis 07.08. Gratis stornierbar bis 30 Tage vor Anreise.</p>
+  <div class="links"><a class="btn" href="https://www.campings.com/fr/camping/camping-sunelia-les-sablons-78104" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.campings.com/fr/camping/camping-sunelia-les-sablons-78104#booking?capacity=%7B%22adult%22%3A2%2C%22child%22%3A0%2C%22baby%22%3A0%2C%22pet%22%3A0%7D&amp;checkInDate=2027-07-24&amp;night=14" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-les-sablons/ce0d586a-823f-3914-ae09-c39760c5ea09" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</article><article class="camp" id="saintececile" data-gallery>
+  <header class="camp-h"><div><h3>Domaine Sainte Cécile</h3><p class="sub">bei Vias, 4 Sterne</p></div><span class="tag-plan">Plan A</span></header>
+  
+  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Domaine Sainte Cécile"><figure style="--w:270px" data-fam="A"><button class="zoom" type="button" aria-label="Lodge gross anzeigen"><img src="img/07.jpg" width="267" height="182" alt="Lodge" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Lodge</b><br>28 m², 2 Zi<br>CHF 2&#x27;600</figcaption></figure><figure style="--w:270px" data-fam="B"><button class="zoom" type="button" aria-label="Pop Art gross anzeigen"><img src="img/08.jpg" width="268" height="182" alt="Pop Art" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Pop Art</b><br>28 m², 2 Zi<br>CHF 2&#x27;810</figcaption></figure><figure style="--w:270px" data-fam="C"><button class="zoom" type="button" aria-label="Florès gross anzeigen"><img src="img/09.jpg" width="271" height="182" alt="Florès" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>Florès</b><br>35 m², 3 Zi<br>CHF 2&#x27;970</figcaption></figure><figure style="--w:270px"><button class="zoom" type="button" aria-label="Pampa gross anzeigen"><img src="img/10.jpg" width="271" height="182" alt="Pampa" loading="lazy" decoding="async"></button><figcaption> <b>Pampa</b><br>40 m², 3 Zi, 2 Bäder<br>CHF 3&#x27;390</figcaption></figure></div>
+  <p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
+  <dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne, 9.0/10 (731 Bewertungen), 124 Unterkünfte, ruhig</dd></div><div class="r"><dt>Strand</dt><dd>500 m zu Fuss, <b>kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclubs, Erlebnisbad mit Rutschen, abends Dinnershows</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant (Aufpreis), Snack-Bar mit Takeaway, Food Caravans. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Kein Eintrag</b> gefunden<br><a href="https://www.holidaycheck.de/dh/hotels-vias/cf30fd0b-f2e3-3e80-ac01-64f38730472f" target="_blank" rel="noopener noreferrer">Ort Vias Ø 5,1 / 6</a></dd></div></dl>
+  <div class="card-in"><h4>Alle Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Lodge</b><small>28 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>2'600</b></div></li><li class="unit"><div class="u-main"><b>Pop Art</b><small>28 m², 2 Zi, 4/5 Pers.</small></div><div class="u-side"><b>2'810</b></div></li><li class="unit"><div class="u-main"><b>Florès</b><small>35 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>2'970</b><span class="pill warn">wenige frei</span></div></li><li class="unit"><div class="u-main"><b>Pampa</b><small>40 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'390</b><span class="pill warn">2 Bäder, wenige frei</span></div></li><li class="unit"><div class="u-main"><b>Mahana</b><small>40 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>4'130</b><span class="pill warn">2 Bäder</span></div></li></ul></div>
+  <p class="note">Bei den früheren Terminen ist für A und B die Lodge nicht frei, dort gilt Pop Art.</p>
+  <div class="links"><a class="btn" href="https://www.yellohvillage.de/camping/domaine_sainte_cecile" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.yellohvillage.de/camping/domaine_sainte_cecile/unsere_mietunterkuenfte?date_start=24/07/2027&amp;date_end=07/08/2027&amp;hebergement=rental&amp;nb_personnes=5" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="plan-b">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow">Plan B</span><h2>Ligurien</h2></div>
+    <div class="ovs">
+      <article class="ov" data-a="3810" data-b="3810" data-c="4030">
+  <div class="ov-top">
+    <div><h3><a href="#fiori">Villaggio dei Fiori</a></h3><p class="sub">Sanremo, 4 Sterne</p></div>
+    <div class="price"><b><span class="pv">3'810</span></b><small>CHF, 14 Nächte</small></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i style="width:90.7%"></i></div>
+  <div class="bar-l"><span class="pill good puf">Puffer 390</span><span class="bud">Budget 4'200</span></div>
+  <dl class="meta">
+    <div><dt>Strand</dt><dd>Kiesbucht</dd></div>
+    <div><dt>Fahrt ab Bern</dt><dd>6,5 bis 7 h</dd></div>
+    <div><dt>HolidayCheck</dt><dd>1,6 / 6 (6 Bewertungen)</dd></div>
+    <div><dt>Verfügbar</dt><dd>Nur noch 2 + 2 Einheiten</dd></div>
+  </dl>
+  <a class="more" href="#fiori">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</article><article class="ov" data-a="2570" data-b="2570" data-c="3360">
+  <div class="ov-top">
+    <div><h3><a href="#giuele">Villaggio di Giuele</a></h3><p class="sub">Finale Ligure, 3 Sterne</p></div>
+    <div class="price"><b><span class="pv">2'570</span></b><small>CHF, 14 Nächte</small></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i style="width:61.2%"></i></div>
+  <div class="bar-l"><span class="pill good puf">Puffer 1'630</span><span class="bud">Budget 4'200</span></div>
+  <dl class="meta">
+    <div><dt>Strand</dt><dd>1,5 km, Shuttle</dd></div>
+    <div><dt>Fahrt ab Bern</dt><dd>ca. 6 h</dd></div>
+    <div><dt>HolidayCheck</dt><dd>4,0 / 6 (11 Bewertungen)</dd></div>
+    <div><dt>Verfügbar</dt><dd>Frei, Anzahl unbekannt</dd></div>
+  </dl>
+  <a class="more" href="#giuele">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</article><article class="ov" data-a="2340" data-b="2670" data-c="2840">
+  <div class="ov-top">
+    <div><h3><a href="#baciccia">Camping Baciccia</a></h3><p class="sub">Ceriale, 3 Sterne</p></div>
+    <div class="price"><b><span class="pv">2'340</span></b><small>CHF, 14 Nächte</small></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i style="width:55.7%"></i></div>
+  <div class="bar-l"><span class="pill good puf">Puffer 1'860</span><span class="bud">Budget 4'200</span></div>
+  <dl class="meta">
+    <div><dt>Strand</dt><dd>500 m, Shuttle</dd></div>
+    <div><dt>Fahrt ab Bern</dt><dd>5,5 bis 6 h</dd></div>
+    <div><dt>HolidayCheck</dt><dd>Noch keine Bewertungen</dd></div>
+    <div><dt>Verfügbar</dt><dd>7 Einheiten frei</dd></div>
+  </dl>
+  <a class="more" href="#baciccia">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</article><article class="ov" data-a="2450" data-b="2450" data-c="2310">
+  <div class="ov-top">
+    <div><h3><a href="#bellavista">Camping Bella Vista</a></h3><p class="sub">Albenga, 3 Sterne</p></div>
+    <div class="price"><b><span class="pv">2'450</span></b><small>CHF, 14 Nächte</small></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i style="width:58.3%"></i></div>
+  <div class="bar-l"><span class="pill good puf">Puffer 1'750</span><span class="bud">Budget 4'200</span></div>
+  <dl class="meta">
+    <div><dt>Strand</dt><dd>1,5 km</dd></div>
+    <div><dt>Fahrt ab Bern</dt><dd>5,5 bis 6 h</dd></div>
+    <div><dt>HolidayCheck</dt><dd>Noch keine Bewertungen</dd></div>
+    <div><dt>Verfügbar</dt><dd>Für C nur 1 Hütte</dd></div>
+  </dl>
+  <a class="more" href="#bellavista">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</article>
+    </div>
+    <p class="note">Preis in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), ohne Kurtaxe und Extras. Preise am 28.11.2026 bei Camping Direct abgelesen. HolidayCheck: Note von 1 bis 6 (6 ist am besten). Fahrzeiten geschätzt. In Ligurien gibt es keinen 5-Sterne-Platz, direkten Strandzugang nur beim Villaggio dei Fiori (Kies). Pian dei Boschi (Pietra Ligure): für diese Daten nichts frei. Frühere Termine ab 03.07. sind für Ligurien noch nicht geprüft.</p>
+
+    <h3 class="sub-h">Die Plätze im Detail</h3>
+    <div class="camps">
+      <article class="camp" id="fiori" data-gallery>
+  <header class="camp-h"><div><h3>Villaggio dei Fiori</h3><p class="sub">Sanremo, 4 Sterne</p></div><span class="tag-plan">Plan B</span></header>
+  
+  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Villaggio dei Fiori"><figure style="--w:340px" data-fam="AB"><button class="zoom" type="button" aria-label="Mobilheim Family gross anzeigen"><img src="img/11.jpg" width="675" height="573" alt="Mobilheim Family" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>Mobilheim Family</b><br>6 Pers., 3 Zi, Klimaanlage</figcaption></figure></div>
+  <p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
+  <dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne (Sunêlia), Sanremo, Pool, Spa</dd></div><div class="r"><dt>Strand</dt><dd>Am Meer, <b>Kiesbucht, kein Sand</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation, Abendveranstaltungen</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Läden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd><b>Nur noch 2 + 2 Einheiten</b> für 24.07. bis 07.08.</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>1,6 / 6</b>, nur 6 Bewertungen, 17 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-san-remo/5fb06948-8d03-3593-8580-6c184a73c5d4" target="_blank" rel="noopener noreferrer">Ort San Remo Ø 4,2 / 6</a></dd></div></dl>
+  <div class="card-in"><h4>Zuteilung</h4><ul class="units"><li class="unit" data-fam="AB"><div class="u-main"><b><span class="badge sm a">A</span><span class="badge sm b">B</span> Mobilheim Family</b><small>für A und B</small></div><div class="u-side"><b>3'810</b><span class="pill warn">nur noch 2</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Family Prestige, 2 Bäder</b><small>für C</small></div><div class="u-side"><b>4'030</b><span class="pill warn">nur noch 2</span></div></li></ul></div>
+  <p class="note">Puffer zum Budget: 390 (A), 390 (B), 170 (C). Kleinere Typen (Gold, 5 Pers.) sind für diese Daten nicht mehr frei.</p>
+  <div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/imperia/campingplatz-sanremo/villaggio-dei-fiori" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/villaggio-dei-fiori-san-remo/7eff50f5-9e87-3a29-b3ac-0adf5b960803" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</article><article class="camp" id="giuele" data-gallery>
+  <header class="camp-h"><div><h3>Villaggio di Giuele</h3><p class="sub">Finale Ligure, 3 Sterne</p></div><span class="tag-plan">Plan B</span></header>
+  
+  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Villaggio di Giuele"><figure style="--w:300px" data-fam="AB"><button class="zoom" type="button" aria-label="2-Zimmer-Bungalow gross anzeigen"><img src="img/12.jpg" width="410" height="274" alt="2-Zimmer-Bungalow" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>2-Zi-Bungalow</b><br>2/4 Pers., Klima<br>CHF 2&#x27;570 je Familie</figcaption></figure><figure style="--w:300px" data-fam="C"><button class="zoom" type="button" aria-label="3-Zimmer-Luxus-Bungalow gross anzeigen"><img src="img/13.jpg" width="410" height="274" alt="3-Zimmer-Luxus-Bungalow" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>3-Zi-Luxus-Bungalow</b><br>4/6 Pers., Klima<br>CHF 3&#x27;360</figcaption></figure><figure style="--w:340px"><button class="zoom" type="button" aria-label="Pool des Feriendorfs gross anzeigen"><img src="img/14.jpg" width="562" height="376" alt="Pool des Feriendorfs" loading="lazy" decoding="async"></button><figcaption> <b>Pool</b><br>des Feriendorfs</figcaption></figure></div>
+  <p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
+  <dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.05/10 (680 Bewertungen), Pool und Kinderbecken</dd></div><div class="r"><dt>Strand</dt><dd>Meer ca. 1,5 km, Gratis-Shuttle zum Strand. <b>Kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Mini-Club, Animation im Sommer, Abendshows</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Supermarkt. Frühstück laut Gästebericht, Halbpension offen</dd></div><div class="r"><dt>Frei</dt><dd>9 Typen angezeigt, Anzahl pro Typ unbekannt</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>4,0 / 6</b>, 11 Bewertungen, 97 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-finale-ligure/4bd67220-73aa-309b-9027-e5306013e6e8" target="_blank" rel="noopener noreferrer">Ort Finale Ligure Ø 4,4 / 6</a></dd></div></dl>
+  <div class="card-in"><h4>Weitere Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Ferienwohnung B</b><small>1 Zi, 4 Pers.</small></div><div class="u-side"><b>2'130</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung C Superior</b><small>1 Zi, 4 Pers.</small></div><div class="u-side"><b>2'560</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung D Superior, Klima</b><small>1 Zi, 4 Schlafplätze, 6 Pers.</small></div><div class="u-side"><b>2'840</b></div></li></ul></div>
+  <p class="note">Preise mit Angebot (minus 26 %), Stand 28.11.2026. Flächen nicht angegeben.</p>
+  <div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-finale-ligure/il-villaggio-di-giuele-eurocamping-calvisio" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.eurocampings.co.uk/italien/liguria/savona/finale-ligure/camping-il-villaggio-di-giuele-104676/" target="_blank" rel="noopener noreferrer">Eurocampings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/il-villagio-di-giuele-residenza/40d32e49-4a2a-30ab-8557-f1f3c47ec2e8" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</article><article class="camp" id="baciccia" data-gallery>
+  <header class="camp-h"><div><h3>Camping Baciccia</h3><p class="sub">Ceriale, 3 Sterne</p></div><span class="tag-plan">Plan B</span></header>
+  
+  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Camping Baciccia"><figure style="--w:300px" data-fam="A"><button class="zoom" type="button" aria-label="Mobilheim Family gross anzeigen"><img src="img/15.jpg" width="675" height="573" alt="Mobilheim Family" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Mobilheim Family</b><br>35 m²<br>CHF 2&#x27;340</figcaption></figure><figure style="--w:300px" data-fam="B"><button class="zoom" type="button" aria-label="Mobilheim Superior gross anzeigen"><img src="img/16.jpg" width="675" height="573" alt="Mobilheim Superior" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Mobilheim Superior</b><br>40 m²<br>CHF 2&#x27;670</figcaption></figure></div>
+  <p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
+  <dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.85/10 (276 Bewertungen), Pool, Tennis</dd></div><div class="r"><dt>Strand</dt><dd>Meer 500 m, Shuttle zum Privatstrand. <b>Kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation und Abendunterhaltung im Sommer</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd><b>7 Einheiten</b> für 24.07. bis 07.08. (gesucht: 2 Erw. + 3 Kinder)</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Noch keine</b> Bewertungen<br><a href="https://www.holidaycheck.de/dh/hotels-ceriale/a1398e58-3c4b-33ad-b84d-3b469402e846" target="_blank" rel="noopener noreferrer">Ort Ceriale Ø 5,4 / 6</a></dd></div></dl>
+  <div class="card-in"><h4>Alle Einheiten</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Mobilheim Family</b><small>35 m², 2 Zi, 5 Pers.</small></div><div class="u-side"><b>2'340</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 4</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'410</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 3</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'600</b></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Mobilheim Superior</b><small>40 m², 2 Zi, 5 Pers.</small></div><div class="u-side"><b>2'670</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 1 und 2</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'800</b></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Bungalow-Chalet</b><small>Fläche k.A., 2 Zi, 6 Pers.</small></div><div class="u-side"><b>2'840</b></div></li></ul></div>
+  <p class="note">Alle mit Klimaanlage. Preise für 5 Personen.</p>
+  <div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-ceriale-sv-/bungalow-camping-baciccia" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-bungalows-baciccia/5b08c323-078b-3129-89fa-337b8cddd218" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</article><article class="camp" id="bellavista" data-gallery>
+  <header class="camp-h"><div><h3>Camping Bella Vista</h3><p class="sub">Albenga, 3 Sterne</p></div><span class="tag-plan">Plan B</span></header>
+  
+  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Camping Bella Vista"><figure style="--w:300px" data-fam="AB"><button class="zoom" type="button" aria-label="Chalet Luxe gross anzeigen"><img src="img/17.jpg" width="365" height="274" alt="Chalet Luxe" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>Chalet Luxe</b><br>24 m², 2 Zi, Klima<br>CHF 2&#x27;450 je Familie</figcaption></figure><figure style="--w:300px" data-fam="C"><button class="zoom" type="button" aria-label="Hütte gross anzeigen"><img src="img/18.jpg" width="365" height="274" alt="Hütte" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>Hütte</b><br>24 m², 2 Zi, 3/5 Pers., Klima<br>CHF 2&#x27;310</figcaption></figure><figure style="--w:340px"><button class="zoom" type="button" aria-label="Pool mit Blick auf die Berge gross anzeigen"><img src="img/19.jpg" width="500" height="376" alt="Pool mit Blick auf die Berge" loading="lazy" decoding="async"></button><figcaption> <b>Pool</b><br>mit Blick auf die Berge</figcaption></figure></div>
+  <p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
+  <dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.86/10 (331 Bewertungen), 2 Pools, Blumengarten</dd></div><div class="r"><dt>Strand</dt><dd>Meer ca. 1,5 km, <b>kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation, Abendveranstaltungen, Spielplatz</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Pizzeria, Bar, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd>Für 5 Personen <b>nur 1 Hütte</b>. Für 4 Personen 5 Typen. Insgesamt nur 14 Mietunterkünfte</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Noch keine</b> Bewertungen<br><a href="https://www.holidaycheck.de/dh/hotels-ceriale/a1398e58-3c4b-33ad-b84d-3b469402e846" target="_blank" rel="noopener noreferrer">Ort Ceriale Ø 5,4 / 6</a></dd></div></dl>
+  <div class="card-in"><h4>Weitere Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Coco-Sweet</b><small>16 m², ohne WC und Klima, 3/4 Pers.</small></div><div class="u-side"><b>1'640</b></div></li><li class="unit"><div class="u-main"><b>Hütte</b><small>24 m², 2 Zi, Klima, 4 Pers. (max 5)</small></div><div class="u-side"><b>2'190</b></div></li><li class="unit"><div class="u-main"><b>Coco Sweet Luxe</b><small>17,5 m², Klima, 3/4 Pers.</small></div><div class="u-side"><b>2'450</b></div></li></ul></div>
+  <p class="note">Preise für 4 Personen inklusive. Stand 28.11.2026.</p>
+  <div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-albenga/camping-bella-vista" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.eurocampings.co.uk/italien/liguria/savona/albenga/camping-bella-vista-104681/" target="_blank" rel="noopener noreferrer">Eurocampings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-bella-vista/00f964c8-96f9-4ba2-b8c1-be56f1ef18d9" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Sommerferien 2027, Stand 28.11.2026. Alle Preise in CHF, ohne Kurtaxe und Extras.</p>
+    <a class="totop" href="#top">Nach oben</a>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Bildansicht">
+  <button class="lb-x" type="button" aria-label="Schliessen">&times;</button>
+  <button class="lb-n lb-prev" type="button" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="lb-f"><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+  <button class="lb-n lb-next" type="button" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var BUDGET = 4200;
+  var FAMS = {
+    A: 'Familie A',
+    B: 'Familie B',
+    C: 'Familie C'
+  };
+  var fam = 'A', dIdx = 3;
+  try { var s = localStorage.getItem('sf27-fam'); if (s && FAMS[s]) fam = s; } catch (e) {}
+
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'"); }
+  var $ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+
+  function setBudget(card, price) {
+    var bar = card.querySelector('.bar i'), puf = card.querySelector('.puf');
+    var left = BUDGET - price;
+    bar.style.width = Math.min(100, price / BUDGET * 100).toFixed(1) + '%';
+    bar.classList.toggle('over', left < 0);
+    puf.className = 'pill puf ' + (left < 0 ? 'bad' : (left < 300 ? 'warn' : 'good'));
+    puf.textContent = left < 0 ? 'Über Budget ' + fmt(-left) : 'Puffer ' + fmt(left);
+  }
+
+  function render() {
+    var k = fam.toLowerCase();
+    $('[data-fam-btn]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.famBtn === fam ? 'true' : 'false'); });
+    document.getElementById('famlabel').textContent = 'Preise für ' + FAMS[fam] + ' in CHF, 14 Nächte';
+    $('.ov').forEach(function (card) {
+      var p = +card.dataset[k];
+      card.querySelector('.pv').textContent = fmt(p);
+      setBudget(card, p);
+    });
+    $('.drow').forEach(function (row) {
+      var arr = row.dataset[k].split(',').map(Number);
+      var p = arr[dIdx], base = arr[3];
+      row.querySelector('.dv').textContent = fmt(p);
+      var pill = row.querySelector('.dsave');
+      if (dIdx === 3) { pill.textContent = ''; pill.className = 'pill dsave'; }
+      else if (p < base) { pill.textContent = 'minus ' + Math.round((1 - p / base) * 100) + ' %'; pill.className = 'pill good dsave'; }
+      else { pill.textContent = 'anderer Typ'; pill.className = 'pill mute dsave'; }
+    });
+    $('[data-d]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.d === dIdx ? 'true' : 'false'); });
+    $('[data-fam]').forEach(function (el) {
+      el.classList.toggle('sel', el.dataset.fam.indexOf(fam) > -1);
+    });
+  }
+
+  $('[data-fam-btn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      fam = b.dataset.famBtn;
+      try { localStorage.setItem('sf27-fam', fam); } catch (e) {}
+      render();
+    });
+  });
+  $('[data-d]').forEach(function (b) {
+    b.addEventListener('click', function () { dIdx = +b.dataset.d; render(); });
+  });
+  render();
+
+  /* Vollbild-Ansicht */
+  var lb = document.getElementById('lb'), img = document.getElementById('lbimg'), cap = document.getElementById('lbcap');
+  var list = [], pos = 0, lastFocus = null;
+  function itemsOf(btn) {
+    var box = btn.closest('[data-gallery]');
+    return $('.zoom', box).map(function (z) {
+      var im = z.querySelector('img'), fg = z.closest('figure');
+      return { src: im.getAttribute('src'), alt: im.alt, w: im.naturalWidth || +im.getAttribute('width'), cap: fg ? fg.querySelector('figcaption').innerHTML : '<b>' + im.alt + '</b>' };
+    });
+  }
+  function show(i) {
+    pos = (i + list.length) % list.length;
+    var it = list[pos];
+    img.src = it.src; img.alt = it.alt; cap.innerHTML = it.cap;
+    var maxW = Math.min(window.innerWidth - 24, Math.round(it.w * 1.7));
+    img.style.width = maxW + 'px';
+    var many = list.length > 1;
+    lb.querySelector('.lb-prev').hidden = !many;
+    lb.querySelector('.lb-next').hidden = !many;
+  }
+  function open(btn) {
+    list = itemsOf(btn);
+    var all = $('.zoom', btn.closest('[data-gallery]'));
+    lastFocus = btn;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    show(all.indexOf(btn));
+    lb.querySelector('.lb-x').focus();
+  }
+  function close() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    img.removeAttribute('src');
+    if (lastFocus) lastFocus.focus();
+  }
+  $('.zoom').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  lb.querySelector('.lb-x').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(pos - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(pos + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(pos - 1);
+    else if (e.key === 'ArrowRight') show(pos + 1);
+  });
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50 && list.length > 1) show(pos + (dx < 0 ? 1 : -1));
+  });
+})();
+
+</script>
+</body>
+</html>
