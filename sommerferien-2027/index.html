@@ -241,32 +241,96 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
 .gal figure.gcard{align-self:flex-start}
 .camp .card-in + .kv{margin-top:14px}
 
+/* ===== v2: kompakte Zeilen, Reiter, Filter ===== */
+.hero{padding:calc(16px + env(safe-area-inset-top)) 0 16px}
+.hero .eyebrow{margin:0 0 6px 40px}
+.burst{top:-10px}
+h1{font-size:clamp(30px,9vw,46px)}
+.lead{margin-top:8px;font-size:16.5px;line-height:1.4}
+.picker{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+.seg button{min-height:48px}
+.main{padding-top:14px;padding-bottom:30px}
+.tabs{display:grid;grid-template-columns:.75fr 1fr 1fr 1fr;gap:6px;scroll-margin-top:76px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:4px;background:#fff;border:2px solid var(--line);border-radius:14px;line-height:1.15;text-align:center;transition:background .15s,border-color .15s}
+.tabs b{font-size:15px;color:var(--navy)}
+.tabs small{font-size:11.5px;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.tabs button[aria-pressed="true"] b,.tabs button[aria-pressed="true"] small{color:#fff}
+.info{margin-top:12px}
+.info p{font-size:16px;line-height:1.45}
+.info .range{margin-top:4px;color:var(--muted)}
+.info .range b{font:800 18px/1 var(--font);color:var(--navy);font-variant-numeric:tabular-nums}
+.legend{font-size:14px!important;line-height:1.4!important;color:var(--muted);margin-top:8px}
+.cnote{background:var(--warn-bg);color:var(--warn)!important;padding:8px 12px;border-radius:12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ctrl-g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctrl-g span{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.ctrl-g button{min-height:42px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14.5px;color:var(--navy)}
+.ctrl-g button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{margin-left:auto;font-size:13.5px;color:var(--muted)}
+
+.list{display:grid;gap:10px;margin-top:12px}
+.row{background:#fff;border:1.5px solid var(--line);border-radius:18px;min-width:0;scroll-margin-top:76px}
+.row[open]{border-color:var(--navy);box-shadow:0 4px 18px rgba(31,43,102,.10)}
+.row>summary{list-style:none;cursor:pointer;display:block;padding:13px 14px 12px;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.row>summary::-webkit-details-marker{display:none}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;column-gap:10px;row-gap:8px;align-items:start}
+.r-main{grid-column:1;grid-row:1;min-width:0}
+.r-main h3{font:800 19px/1.2 var(--font);color:var(--navy)}
+.ptag{color:var(--navy)}
+.r-price{grid-column:2;grid-row:1;text-align:right}
+.r-price .pv{display:block;font:800 25px/1 var(--font);color:var(--navy);font-variant-numeric:tabular-nums}
+.r-price .pill{margin-top:5px;font-size:12.5px}
+.chev{grid-column:3;grid-row:1;align-self:center;justify-self:center;width:9px;height:9px;border-right:2.6px solid var(--navy);border-bottom:2.6px solid var(--navy);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.row[open] .chev{transform:rotate(-135deg);margin-top:4px}
+.r-chips{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:6px}
+.chip-s{background:var(--mute-bg);border-radius:99px;padding:2px 10px;font-size:13px;line-height:1.5;color:var(--ink)}
+.row.dim{opacity:.55}
+.rbody{padding:4px 14px 18px;border-top:1px solid var(--line)}
+.rbody .gal{margin:12px -14px 0;padding:0 14px 6px;scroll-padding:0 14px}
+.rbody .banner{margin-top:12px}
+.rbody .hint-sw{margin-bottom:10px}
+.rbody>.kv{margin-top:12px}
+.rbody>.card-in:first-child{margin-top:12px}
+.rbody .links{margin-top:16px}
+.empty{text-align:center;padding:26px 0}
+.empty p{margin-bottom:12px;color:var(--muted)}
+.pextra{margin-top:18px}
+.pextra .dates-card{margin-top:0}
+.fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;padding:12px 18px;border-radius:99px;box-shadow:0 6px 20px rgba(31,43,102,.3)}
+.goto .links .btn{min-height:44px}
+@media (min-width:720px){
+  .srow{grid-template-columns:minmax(0,1.15fr) minmax(0,1.5fr) auto 18px;align-items:center}
+  .r-chips{grid-column:2;grid-row:1}
+  .r-price{grid-column:3}
+  .chev{grid-column:4}
+  .rbody{padding:6px 22px 22px}
+  .rbody .gal{margin:12px 0 0;padding:0}
+  .hero{padding-top:26px;padding-bottom:22px}
+  .hero .eyebrow{margin-left:48px;margin-top:0}
+}
+
+.ctrl{gap:8px 10px}
+.ctrl-g button{min-height:38px;padding:0 12px;font-size:14px}
+.ctrl-g span{font-size:11.5px}
+.row>summary{padding:11px 12px 10px}
+.r-main h3{font-size:18px}
+.r-price .pv{font-size:23px}
+.chip-s{font-size:12.5px;padding:1px 9px}
+.hero{padding-bottom:12px}
+.fab{padding:10px 16px}
+
+.r-chips .pill{font-size:12.5px;padding:1px 10px;line-height:1.6}
+
 </style>
 </head>
 <body>
 <header class="hero" id="top">
   <div class="wrap">
     <svg class="burst" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 4 L24 22 M22 3 L30 18 M3 20 L18 30 M34 6 L36 14 M4 36 L12 38"/></svg>
-    <svg class="cloud" viewBox="0 0 120 60" aria-hidden="true"><path d="M26 52 C10 52 6 34 22 31 C20 14 42 6 54 18 C62 4 88 8 90 28 C108 26 114 50 96 52 Z"/></svg>
     <p class="eyebrow">Familienferien, Stand 28.11.2026</p>
     <h1>Sommerferien 2027</h1>
-    <p class="lead">Wohin geht es im Sommer 2027? Drei Pläne für 14 Nächte vom 24.07. bis 07.08.: Südfrankreich, Ligurien oder Adria. Budget 4'200 CHF je Familie. Für jeden Platz siehst du Preis, Einheiten und Gründe fürs Ausscheiden.</p>
-    <div class="chips">
-      <span class="chip"><span class="badge sm a">A</span>2 Erw. + 1 Kind</span>
-      <span class="chip"><span class="badge sm b">B</span>2 Erw. + 2 Kinder</span>
-      <span class="chip"><span class="badge sm c">C</span>2 Erw. + 3 Kinder, mind. 3 Zimmer</span>
-    </div>
-    <nav class="jump" aria-label="Schnellzugriff">
-      <a href="#plan-a">Plan A: Südfrankreich</a>
-      <a href="#plan-b">Plan B: Ligurien</a>
-      <a href="#plan-c">Plan C: Adria</a>
-    </nav>
-    <ol class="steps" aria-label="So benutzt du die Seite">
-      <li><b>Familie wählen.</b> A, B oder C in der Leiste darunter. Sie bleibt beim Scrollen oben, alle Preise passen sich an.</li>
-      <li><b>Plan wählen.</b> Die drei Pläne stehen gleich unter der Leiste im Vergleich.</li>
-      <li><b>Platz antippen.</b> Dann siehst du Einheiten, Gästestimmen und Bilder, wo es welche gibt.</li>
-    </ol>
-    <p class="legend"><b>Puffer</b> heisst: So viel vom Budget bleibt übrig. Rot heisst über Budget.</p>
+    <p class="lead">14 Nächte, 24.07. bis 07.08.2027, Budget 4'200 CHF je Familie.</p>
   </div>
 </header>
 
@@ -277,183 +341,230 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
       <button type="button" data-fam-btn="B" aria-pressed="false"><span class="badge b">B</span><span class="bt"><b>4 Pers.</b><small>2 Erw. + 2 Kinder</small></span></button>
       <button type="button" data-fam-btn="C" aria-pressed="false"><span class="badge c">C</span><span class="bt"><b>5 Pers.</b><small>2 Erw. + 3 Kinder</small></span></button>
     </div>
-    <p class="picker-l" id="famlabel" aria-live="polite">Preise für Familie A in CHF, 14 Nächte</p>
   </div>
 </div>
 
-<main>
-<section class="sec alt plans-sec" id="plaene">
-  <div class="wrap">
-    <div class="sec-h"><span class="eyebrow">Im Vergleich</span><h2>Die drei Pläne</h2></div>
-    <div class="plans">
-      <a class="plan" href="#plan-a" data-plan="plan-a">
-        <span class="eyebrow">Plan A</span><h3>Südfrankreich</h3>
-        <p class="ps-price"><b class="ps-min">0</b> bis <b class="ps-max">0</b><small>CHF, 14 Nächte, <span class="ps-fam">Familie A</span></small></p>
-        <dl><div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div><div><dt>Strand</dt><dd>fast alle Plätze direkt am Sandstrand</dd></div><div><dt>Plätze</dt><dd>8, davon 3 im Detail</dd></div></dl>
-        <span class="go">Zu Plan A<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      </a>
-      <a class="plan" href="#plan-b" data-plan="plan-b">
-        <span class="eyebrow">Plan B</span><h3>Ligurien</h3>
-        <p class="ps-price"><b class="ps-min">0</b> bis <b class="ps-max">0</b><small>CHF, 14 Nächte, <span class="ps-fam">Familie A</span></small></p>
-        <dl><div><dt>Fahrt ab Bern</dt><dd>5,5 bis 7 h, am kürzesten</dd></div><div><dt>Strand</dt><dd>nur ein Platz direkt am Meer (Kies), sonst 0,5 bis 1,5 km mit Shuttle</dd></div><div><dt>Plätze</dt><dd>4, alle im Detail</dd></div></dl>
-        <span class="go">Zu Plan B<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      </a>
-      <a class="plan" href="#plan-c" data-plan="plan-c">
-        <span class="eyebrow">Plan C</span><h3>Adria</h3>
-        <p class="ps-price"><b class="ps-min">0</b> bis <b class="ps-max">0</b><small>CHF, 14 Nächte, <span class="ps-fam">Familie A</span></small></p>
-        <dl><div><dt>Fahrt ab Bern</dt><dd>ca. 7 bis 7,5 h</dd></div><div><dt>Strand</dt><dd>Sand, meist höchstens 150 m (Caorle ca. 400 m)</dd></div><div><dt>Plätze</dt><dd>7, davon 5 im Detail</dd></div></dl>
-        <span class="go">Zu Plan C<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      </a>
-    </div>
-    <p class="note">Der Preisbereich zeigt den günstigsten und den teuersten Platz des Plans für die gewählte Familie. Familie C braucht 3 Schlafzimmer: Bei C zählen nur Plätze mit 3-Zimmer-Einheiten, in Plan B also nur Fiori und Giuele.</p>
+<main class="wrap main">
+  <div class="tabs" id="tabs" role="group" aria-label="Plan wählen">
+    <button type="button" data-tab="all" aria-pressed="true"><b>Alle</b><small>19 Plätze</small></button>
+    <button type="button" data-tab="a" aria-pressed="false"><b>Plan A</b><small>Südfrankreich</small></button>
+    <button type="button" data-tab="b" aria-pressed="false"><b>Plan B</b><small>Ligurien</small></button>
+    <button type="button" data-tab="c" aria-pressed="false"><b>Plan C</b><small>Adria</small></button>
   </div>
-</section>
 
-<section class="sec" id="plan-a">
-  <div class="wrap">
-    <div class="sec-h"><span class="eyebrow">Plan A</span><h2>Südfrankreich</h2>
-      <p class="kurz">Fast alle Plätze liegen direkt am Sandstrand, Fahrt 7 bis 7,5 Stunden. Früher anreisen ist günstiger, siehe «Frühere Termine».</p></div>
-    <div class="ovs">
-      <article class="ov" data-a="2840" data-b="3270" data-c="3890">
-  <div class="ov-top">
-    <div><h3><a href="#farret">Le Club Farret</a></h3><p class="sub">Vias Plage, 5 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'840</span></b><small>CHF, 14 Nächte</small></div>
+  <div class="info">
+    <div class="tabinfo" data-tab="all" hidden><p>Familie oben wählen, günstigster Platz zuerst. Platz antippen für Details.</p></div>
+    <div class="tabinfo" data-tab="a" hidden><p><b>Plan A, Südfrankreich.</b> Fast alle Plätze direkt am Sandstrand, Fahrt 7 bis 7,5 h. Früher anreisen ist günstiger, siehe unten.</p><p class="range">Preise <b class="rmin">0</b> bis <b class="rmax">0</b> CHF</p></div>
+    <div class="tabinfo" data-tab="b" hidden><p><b>Plan B, Ligurien.</b> Kürzeste Fahrt, 5,5 bis 7 h. Nur das Villaggio dei Fiori liegt direkt am Meer, mit Kiesstrand.</p><p class="range">Preise <b class="rmin">0</b> bis <b class="rmax">0</b> CHF</p></div>
+    <div class="tabinfo" data-tab="c" hidden><p><b>Plan C, Adria.</b> Sandstrand in kurzer Distanz, Fahrt ca. 7 bis 7,5 h. Zu fünf Plätzen gibt es Gästestimmen von HolidayCheck, aber keine Bilder.</p><p class="range">Preise <b class="rmin">0</b> bis <b class="rmax">0</b> CHF</p></div>
+    <p class="legend">CHF für 14 Nächte, <b class="rfam">Familie A</b>, ohne Kurtaxe. <b>Puffer</b> = Rest vom Budget (4'200).</p>
+    <p class="legend cnote" id="cnote" hidden><b>Familie C braucht 3 Zimmer.</b> Plätze mit nur 2 Zimmern stehen am Ende, abgeblendet.</p>
   </div>
-  <div class="bar" aria-hidden="true"><i style="width:67.6%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'360</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Direkt, Sand</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>5,9 / 6 (21 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Casa, Coco: wenige frei</dd></div>
-  </dl>
-  <a class="more" href="#farret">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="3450" data-b="3580" data-c="3840">
-  <div class="ov-top">
-    <div><h3><a href="#sablons">Les Sablons</a></h3><p class="sub">Portiragnes Plage, 5 Sterne</p></div>
-    <div class="price"><b><span class="pv">3'450</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:82.1%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 750</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Direkt, Sand</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>7,5 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>5,5 / 6 (35 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Alle 3 Typen frei</dd></div>
-  </dl>
-  <a class="more" href="#sablons">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="2600" data-b="2810" data-c="2970">
-  <div class="ov-top">
-    <div><h3><a href="#saintececile">Domaine Sainte Cécile</a></h3><p class="sub">bei Vias, 4 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'600</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:61.9%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'600</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>500 m zu Fuss</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>Kein Eintrag</dd></div>
-    <div><dt>Verfügbar</dt><dd>Florès: wenige frei</dd></div>
-  </dl>
-  <a class="more" href="#saintececile">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article>
-    </div>
-    <p class="note">Preis in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), ohne Kurtaxe und Extras. Preise am 28.11.2026 bei den Anbietern abgelesen. HolidayCheck: Note von 1 bis 6 (6 ist am besten). Fahrzeiten geschätzt. C braucht mindestens 3 Schlafzimmer: Farret Pirates 31 m², Les Sablons Confort 30 m², Sainte Cécile Florès 35 m². Sérignan Plage: günstigstes Cottage CHF 4'920, über Budget.</p>
 
-    <h3 class="sub-h">Weitere Plätze direkt am Strand</h3>
-    <div class="ovs">
-      <article class="ov" data-a="2120" data-b="2170" data-c="2500">
-  <div class="ov-top">
-    <div><h3><a href="https://www.homair.com/de/campingplatz/dunes-et-soleil" target="_blank" rel="noopener noreferrer">Dunes et Soleil</a></h3><p class="sub">Marseillan-Plage, 4 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'120</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:50.5%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 2'080</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Direkt, Sand</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>Kein Treffer, Campings.com 8,4 von 10</dd></div>
-    <div><dt>Verfügbar</dt><dd>Klima-Einheiten frei</dd></div>
-  </dl>
-  <div class="links tight"><a class="btn" href="https://www.homair.com/de/campingplatz/dunes-et-soleil" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/homair-dunes-et-soleil?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="ov" data-a="2400" data-b="2540" data-c="3070">
-  <div class="ov-top">
-    <div><h3><a href="https://www.homair.com/de/campingplatz/le-petit-mousse" target="_blank" rel="noopener noreferrer">Le Petit Mousse</a></h3><p class="sub">Vias Plage, 4 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'400</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:57.1%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'800</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Direkt, kleiner Sandstrand</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>Kein Treffer, Homair 3,9 von 5</dd></div>
-    <div><dt>Verfügbar</dt><dd>Klima-Einheiten frei</dd></div>
-  </dl>
-  <div class="links tight"><a class="btn" href="https://www.homair.com/de/campingplatz/le-petit-mousse" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/homair-le-petit-mousse?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="ov" data-a="2630" data-b="3090" data-c="3150">
-  <div class="ov-top">
-    <div><h3><a href="https://www.homair.com/de/campingplatz/les-dunes" target="_blank" rel="noopener noreferrer">Homair Les Dunes</a></h3><p class="sub">Torreilles, 5 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'630</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:62.6%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'570</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Direkt, Sand</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>Kein Treffer, Homair 4,1 von 5</dd></div>
-    <div><dt>Verfügbar</dt><dd>Nur Klima-Einheiten</dd></div>
-  </dl>
-  <div class="links tight"><a class="btn" href="https://www.homair.com/de/campingplatz/les-dunes" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/homair-les-dunes?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="ov" data-a="2960" data-b="3290" data-c="3220">
-  <div class="ov-top">
-    <div><h3><a href="https://de.lesmediterranees.com/camping-beach-garden-marseillan-plage" target="_blank" rel="noopener noreferrer">Beach Garden</a></h3><p class="sub">Marseillan-Plage, 5 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'960</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:70.5%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'240</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Direkt, Sand</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>Kein Treffer</dd></div>
-    <div><dt>Verfügbar</dt><dd>Klima-Einheiten frei</dd></div>
-  </dl>
-  <div class="links tight"><a class="btn" href="https://de.lesmediterranees.com/camping-beach-garden-marseillan-plage" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/les-mediterranee-beach-garden?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="ov" data-a="3190" data-b="3240" data-c="4040">
-  <div class="ov-top">
-    <div><h3><a href="https://de.lesmediterranees.com/camping-beach-club-nouvelle-floride-marseillan-plage" target="_blank" rel="noopener noreferrer">Nouvelle Floride</a></h3><p class="sub">Marseillan-Plage, 5 Sterne</p></div>
-    <div class="price"><b><span class="pv">3'190</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:76.0%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'010</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Direkt, Sand</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>7 bis 7,5 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>Kein Treffer</dd></div>
-    <div><dt>Verfügbar</dt><dd>Klima-Einheiten frei</dd></div>
-  </dl>
-  <div class="links tight"><a class="btn" href="https://de.lesmediterranees.com/camping-beach-club-nouvelle-floride-marseillan-plage" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/nouvelle-floride?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article>
+  <div class="ctrl">
+    <div class="ctrl-g"><span>Sortieren</span>
+      <button type="button" data-sort="price" aria-pressed="true">Preis</button>
+      <button type="button" data-sort="hc" aria-pressed="false">HolidayCheck</button>
     </div>
-    <p class="note">Preis in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), nur Einheiten mit Klimaanlage, ohne Kurtaxe und Ausfallentgelt. Abgelesen am 28.11.2026 bei vacanceselect.com (Link Preise). Beach Garden und Nouvelle Floride gehören zu Les Méditerranées. C jeweils mit 3 Schlafzimmern. Lage der 3 Einheiten nebeneinander bei Anfrage verlangen. Kinderclub und Abendprogramm vorhanden, Minidisco nicht bestätigt.</p>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="ctrl-g"><span>Filter</span>
+      <button type="button" data-filter="beach" aria-pressed="false">Strand bis 150 m</button>
+      <button type="button" data-filter="five" aria-pressed="false">5 Sterne</button>
+    </div>
+  </div>
 
+  <div class="list" id="list">
+<details class="row" id="farret" data-plan="a" data-a="2840" data-b="3270" data-c="3890" data-hc="5.9" data-beach="0" data-stars="5" data-i="0">
+<summary><div class="srow">
+  <div class="r-main"><h3>Le Club Farret</h3><p class="sub"><b class="ptag">Plan A</b> · Vias Plage · 5★</p></div>
+  <div class="r-price"><b class="pv">2'840</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Direkt, Sand</span><span class="chip-s">Fahrt 7 bis 7,5 h</span><span class="chip-s">HolidayCheck 5,9</span><span class="pill warn">Casa, Coco: wenige frei</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="banner"><button class="zoom" type="button" aria-label="Pool und Cottages im Club Farret gross anzeigen"><img src="img/00.jpg" width="548" height="215" alt="Pool und Cottages im Club Farret" loading="lazy" decoding="async"></button></div><div class="gal" role="group" aria-label="Unterkünfte und Bilder von Le Club Farret"><figure style="--w:270px" data-fam="A"><button class="zoom" type="button" aria-label="Casa Beach gross anzeigen"><img src="img/01.jpg" width="267" height="182" alt="Casa Beach" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Casa Beach</b><br>2 Zi, 4/6 Pers.<br>CHF 2&#x27;840, wenige frei</figcaption></figure><figure style="--w:270px" data-fam="B"><button class="zoom" type="button" aria-label="Jungle Beach gross anzeigen"><img src="img/02.jpg" width="267" height="182" alt="Jungle Beach" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Jungle Beach</b><br>28 m², 2 Zi<br>CHF 3&#x27;270</figcaption></figure><figure class="gcard" style="--w:270px" data-fam="C"><figcaption><span class="badge sm c">C</span> <b>Pirates</b><br>31 m², 3 Zi, 6 Pers.<br>CHF 3&#x27;890, wenige frei<br>Kein Bild vorhanden. Coco Beach (2 Zi, 26 m²) hat nur 2 Zimmer.</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p><dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, 8.7/10 (3'747 Bewertungen), offen 08.04. bis 26.09.</dd></div><div class="r"><dt>Strand</dt><dd>Direkter Zugang</dd></div><div class="r"><dt>Wasser</dt><dd>3 Badebereiche, Aquadôme mit Rutschen</dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclubs von Babies bis Teens</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Bar, Imbiss, Bäckerei, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,9 / 6</b>, 21 Bewertungen, 98 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-vias/cf30fd0b-f2e3-3e80-ac01-64f38730472f" target="_blank" rel="noopener noreferrer">Ort Vias Ø 5,1 / 6</a></dd></div></dl><p class="note">Uma Beach (3 Zi, Fläche nicht angegeben) wäre für C günstiger, CHF 2'780, ist aber nur noch in wenigen Einheiten frei. Frühere Termine ab 03.07. sind rund 13 % günstiger.</p><div class="links"><a class="btn" href="https://www.yellohvillage.de/camping/le_club_farret" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.yellohvillage.de/camping/le_club_farret/unsere_mietunterkuenfte?date_start=24/07/2027&amp;date_end=07/08/2027&amp;hebergement=rental&amp;nb_personnes=5" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-le-club-farret-yelloh-village/c2395f96-d045-37d2-92ff-6f7ed3991db5" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="sablons" data-plan="a" data-a="3450" data-b="3580" data-c="3840" data-hc="5.5" data-beach="0" data-stars="5" data-i="1">
+<summary><div class="srow">
+  <div class="r-main"><h3>Les Sablons</h3><p class="sub"><b class="ptag">Plan A</b> · Portiragnes Plage · 5★</p></div>
+  <div class="r-price"><b class="pv">3'450</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Direkt, Sand</span><span class="chip-s">Fahrt 7,5 h</span><span class="chip-s">HolidayCheck 5,5</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="gal" role="group" aria-label="Unterkünfte und Bilder von Les Sablons"><figure style="--w:340px" data-fam="A"><button class="zoom" type="button" aria-label="Mobilheim Confort 4 Personen gross anzeigen"><img src="img/04.jpg" width="486" height="354" alt="Mobilheim Confort 4 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>MH Confort</b><br>20 m², 2 Zi, 4 Pers.<br>CHF 3&#x27;450</figcaption></figure><figure style="--w:340px" data-fam="B"><button class="zoom" type="button" aria-label="Mobilheim Confort Plus 4 Personen gross anzeigen"><img src="img/05.jpg" width="486" height="354" alt="Mobilheim Confort Plus 4 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>MH Confort Plus</b><br>24 m², 2 Zi, 4 Pers.<br>CHF 3&#x27;580</figcaption></figure><figure style="--w:340px" data-fam="C"><button class="zoom" type="button" aria-label="Mobilheim Confort 6 Personen gross anzeigen"><img src="img/06.jpg" width="486" height="354" alt="Mobilheim Confort 6 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>MH Confort</b><br>30 m², 3 Zi, 6 Pers.<br>CHF 3&#x27;840</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p><dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, 9.0/10 (368 Bewertungen), offen 31.03. bis 01.10.</dd></div><div class="r"><dt>Strand</dt><dd>Direkter Zugang, feiner Sand</dd></div><div class="r"><dt>Wasser</dt><dd>Wasserpark mit Rutsche, beheizte Pools innen und aussen</dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclub und Teenclub</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Bar, Laden, Brotdepot. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,5 / 6</b>, 35 Bewertungen, 100 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-portiragnes-plage/a5749f8d-bd4b-3204-b599-7cc813027e3e" target="_blank" rel="noopener noreferrer">Ort Portiragnes Plage Ø 5,1 / 6</a></dd></div></dl><div class="card-in"><h4>Weitere Einheiten im Budget</h4><ul class="units"><li class="unit"><div class="u-main"><b>MH Prestige</b><small>26 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'840</b><span class="pill good">Puffer 360</span></div></li><li class="unit"><div class="u-main"><b>Chalet Confort</b><small>34 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'910</b><span class="pill good">Puffer 290</span></div></li><li class="unit"><div class="u-main"><b>MH Confort Plus</b><small>27 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>4'150</b><span class="pill good">Puffer 50</span></div></li></ul></div><p class="note">Alle mit Klimaanlage, 14 Nächte 24.07. bis 07.08. Gratis stornierbar bis 30 Tage vor Anreise.</p><div class="links"><a class="btn" href="https://www.campings.com/fr/camping/camping-sunelia-les-sablons-78104" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.campings.com/fr/camping/camping-sunelia-les-sablons-78104#booking?capacity=%7B%22adult%22%3A2%2C%22child%22%3A0%2C%22baby%22%3A0%2C%22pet%22%3A0%7D&amp;checkInDate=2027-07-24&amp;night=14" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-les-sablons/ce0d586a-823f-3914-ae09-c39760c5ea09" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="saintececile" data-plan="a" data-a="2600" data-b="2810" data-c="2970" data-hc="" data-beach="500" data-stars="4" data-i="2">
+<summary><div class="srow">
+  <div class="r-main"><h3>Domaine Sainte Cécile</h3><p class="sub"><b class="ptag">Plan A</b> · bei Vias · 4★</p></div>
+  <div class="r-price"><b class="pv">2'600</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: 500 m zu Fuss</span><span class="chip-s">Fahrt 7 bis 7,5 h</span><span class="chip-s">HolidayCheck: keine Note</span><span class="pill warn">Florès: wenige frei</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="gal" role="group" aria-label="Unterkünfte und Bilder von Domaine Sainte Cécile"><figure style="--w:270px" data-fam="A"><button class="zoom" type="button" aria-label="Lodge gross anzeigen"><img src="img/07.jpg" width="267" height="182" alt="Lodge" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Lodge</b><br>28 m², 2 Zi<br>CHF 2&#x27;600</figcaption></figure><figure style="--w:270px" data-fam="B"><button class="zoom" type="button" aria-label="Pop Art gross anzeigen"><img src="img/08.jpg" width="268" height="182" alt="Pop Art" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Pop Art</b><br>28 m², 2 Zi<br>CHF 2&#x27;810</figcaption></figure><figure style="--w:270px" data-fam="C"><button class="zoom" type="button" aria-label="Florès gross anzeigen"><img src="img/09.jpg" width="271" height="182" alt="Florès" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>Florès</b><br>35 m², 3 Zi<br>CHF 2&#x27;970</figcaption></figure><figure style="--w:270px"><button class="zoom" type="button" aria-label="Pampa gross anzeigen"><img src="img/10.jpg" width="271" height="182" alt="Pampa" loading="lazy" decoding="async"></button><figcaption> <b>Pampa</b><br>40 m², 3 Zi, 2 Bäder<br>CHF 3&#x27;390</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p><dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne, 9.0/10 (731 Bewertungen), 124 Unterkünfte, ruhig</dd></div><div class="r"><dt>Strand</dt><dd>500 m zu Fuss, <b>kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclubs, Erlebnisbad mit Rutschen, abends Dinnershows</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant (Aufpreis), Snack-Bar mit Takeaway, Food Caravans. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Kein Eintrag</b> gefunden<br><a href="https://www.holidaycheck.de/dh/hotels-vias/cf30fd0b-f2e3-3e80-ac01-64f38730472f" target="_blank" rel="noopener noreferrer">Ort Vias Ø 5,1 / 6</a></dd></div></dl><div class="card-in"><h4>Alle Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Lodge</b><small>28 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>2'600</b></div></li><li class="unit"><div class="u-main"><b>Pop Art</b><small>28 m², 2 Zi, 4/5 Pers.</small></div><div class="u-side"><b>2'810</b></div></li><li class="unit"><div class="u-main"><b>Florès</b><small>35 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>2'970</b><span class="pill warn">wenige frei</span></div></li><li class="unit"><div class="u-main"><b>Pampa</b><small>40 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'390</b><span class="pill warn">2 Bäder, wenige frei</span></div></li><li class="unit"><div class="u-main"><b>Mahana</b><small>40 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>4'130</b><span class="pill warn">2 Bäder</span></div></li></ul></div><p class="note">Bei den früheren Terminen ist für A und B die Lodge nicht frei, dort gilt Pop Art.</p><div class="links"><a class="btn" href="https://www.yellohvillage.de/camping/domaine_sainte_cecile" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.yellohvillage.de/camping/domaine_sainte_cecile/unsere_mietunterkuenfte?date_start=24/07/2027&amp;date_end=07/08/2027&amp;hebergement=rental&amp;nb_personnes=5" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="dunes-et-soleil" data-plan="a" data-a="2120" data-b="2170" data-c="2500" data-hc="" data-beach="0" data-stars="4" data-i="3">
+<summary><div class="srow">
+  <div class="r-main"><h3>Dunes et Soleil</h3><p class="sub"><b class="ptag">Plan A</b> · Marseillan-Plage · 4★</p></div>
+  <div class="r-price"><b class="pv">2'120</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Direkt, Sand</span><span class="chip-s">Fahrt 7 bis 7,5 h</span><span class="chip-s">HolidayCheck: keine Note</span></div>
+</div></summary>
+<div class="rbody" data-gallery><dl class="kv"><div class="r"><dt>Strand</dt><dd>Direkt, Sand</dd></div><div class="r"><dt>Fahrt</dt><dd>7 bis 7,5 h</dd></div><div class="r"><dt>Bewertung</dt><dd>Kein Treffer, Campings.com 8,4 von 10</dd></div><div class="r"><dt>Frei</dt><dd>Klima-Einheiten frei</dd></div></dl><div class="links"><a class="btn" href="https://www.homair.com/de/campingplatz/dunes-et-soleil" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/homair-dunes-et-soleil?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="le-petit-mousse" data-plan="a" data-a="2400" data-b="2540" data-c="3070" data-hc="" data-beach="0" data-stars="4" data-i="4">
+<summary><div class="srow">
+  <div class="r-main"><h3>Le Petit Mousse</h3><p class="sub"><b class="ptag">Plan A</b> · Vias Plage · 4★</p></div>
+  <div class="r-price"><b class="pv">2'400</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Direkt, kleiner Sandstrand</span><span class="chip-s">Fahrt 7 bis 7,5 h</span><span class="chip-s">HolidayCheck: keine Note</span></div>
+</div></summary>
+<div class="rbody" data-gallery><dl class="kv"><div class="r"><dt>Strand</dt><dd>Direkt, kleiner Sandstrand</dd></div><div class="r"><dt>Fahrt</dt><dd>7 bis 7,5 h</dd></div><div class="r"><dt>Bewertung</dt><dd>Kein Treffer, Homair 3,9 von 5</dd></div><div class="r"><dt>Frei</dt><dd>Klima-Einheiten frei</dd></div></dl><div class="links"><a class="btn" href="https://www.homair.com/de/campingplatz/le-petit-mousse" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/homair-le-petit-mousse?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="homair-les-dunes" data-plan="a" data-a="2630" data-b="3090" data-c="3150" data-hc="" data-beach="0" data-stars="5" data-i="5">
+<summary><div class="srow">
+  <div class="r-main"><h3>Homair Les Dunes</h3><p class="sub"><b class="ptag">Plan A</b> · Torreilles · 5★</p></div>
+  <div class="r-price"><b class="pv">2'630</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Direkt, Sand</span><span class="chip-s">Fahrt 7 bis 7,5 h</span><span class="chip-s">HolidayCheck: keine Note</span></div>
+</div></summary>
+<div class="rbody" data-gallery><dl class="kv"><div class="r"><dt>Strand</dt><dd>Direkt, Sand</dd></div><div class="r"><dt>Fahrt</dt><dd>7 bis 7,5 h</dd></div><div class="r"><dt>Bewertung</dt><dd>Kein Treffer, Homair 4,1 von 5</dd></div><div class="r"><dt>Frei</dt><dd>Nur Klima-Einheiten</dd></div></dl><div class="links"><a class="btn" href="https://www.homair.com/de/campingplatz/les-dunes" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/homair-les-dunes?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="beach-garden" data-plan="a" data-a="2960" data-b="3290" data-c="3220" data-hc="" data-beach="0" data-stars="5" data-i="6">
+<summary><div class="srow">
+  <div class="r-main"><h3>Beach Garden</h3><p class="sub"><b class="ptag">Plan A</b> · Marseillan-Plage · 5★</p></div>
+  <div class="r-price"><b class="pv">2'960</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Direkt, Sand</span><span class="chip-s">Fahrt 7 bis 7,5 h</span><span class="chip-s">HolidayCheck: keine Note</span></div>
+</div></summary>
+<div class="rbody" data-gallery><dl class="kv"><div class="r"><dt>Strand</dt><dd>Direkt, Sand</dd></div><div class="r"><dt>Fahrt</dt><dd>7 bis 7,5 h</dd></div><div class="r"><dt>Bewertung</dt><dd>Kein Treffer</dd></div><div class="r"><dt>Frei</dt><dd>Klima-Einheiten frei</dd></div></dl><div class="links"><a class="btn" href="https://de.lesmediterranees.com/camping-beach-garden-marseillan-plage" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/les-mediterranee-beach-garden?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="nouvelle-floride" data-plan="a" data-a="3190" data-b="3240" data-c="4040" data-hc="" data-beach="0" data-stars="5" data-i="7">
+<summary><div class="srow">
+  <div class="r-main"><h3>Nouvelle Floride</h3><p class="sub"><b class="ptag">Plan A</b> · Marseillan-Plage · 5★</p></div>
+  <div class="r-price"><b class="pv">3'190</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Direkt, Sand</span><span class="chip-s">Fahrt 7 bis 7,5 h</span><span class="chip-s">HolidayCheck: keine Note</span></div>
+</div></summary>
+<div class="rbody" data-gallery><dl class="kv"><div class="r"><dt>Strand</dt><dd>Direkt, Sand</dd></div><div class="r"><dt>Fahrt</dt><dd>7 bis 7,5 h</dd></div><div class="r"><dt>Bewertung</dt><dd>Kein Treffer</dd></div><div class="r"><dt>Frei</dt><dd>Klima-Einheiten frei</dd></div></dl><div class="links"><a class="btn" href="https://de.lesmediterranees.com/camping-beach-club-nouvelle-floride-marseillan-plage" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/frankreich/languedoc/nouvelle-floride?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="fiori" data-plan="b" data-a="3810" data-b="3810" data-c="4030" data-hc="1.6" data-beach="0" data-stars="4" data-i="8">
+<summary><div class="srow">
+  <div class="r-main"><h3>Villaggio dei Fiori</h3><p class="sub"><b class="ptag">Plan B</b> · Sanremo · 4★</p></div>
+  <div class="r-price"><b class="pv">3'810</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Kiesbucht</span><span class="chip-s">Fahrt 6,5 bis 7 h</span><span class="chip-s">HolidayCheck 1,6</span><span class="pill warn">Nur noch 2 + 2 Einheiten</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="gal" role="group" aria-label="Unterkünfte und Bilder von Villaggio dei Fiori"><figure style="--w:340px" data-fam="AB"><button class="zoom" type="button" aria-label="Mobilheim Family gross anzeigen"><img src="img/11.jpg" width="675" height="573" alt="Mobilheim Family" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>Mobilheim Family</b><br>6 Pers., 3 Zi, Klimaanlage</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p><dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne (Sunêlia), Sanremo, Pool, Spa</dd></div><div class="r"><dt>Strand</dt><dd>Am Meer, <b>Kiesbucht, kein Sand</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation, Abendveranstaltungen</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Läden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd><b>Nur noch 2 + 2 Einheiten</b> für 24.07. bis 07.08.</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>1,6 / 6</b>, nur 6 Bewertungen, 17 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-san-remo/5fb06948-8d03-3593-8580-6c184a73c5d4" target="_blank" rel="noopener noreferrer">Ort San Remo Ø 4,2 / 6</a></dd></div></dl><div class="card-in"><h4>Zuteilung</h4><ul class="units"><li class="unit" data-fam="AB"><div class="u-main"><b><span class="badge sm a">A</span><span class="badge sm b">B</span> Mobilheim Family</b><small>für A und B</small></div><div class="u-side"><b>3'810</b><span class="pill warn">nur noch 2</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Family Prestige, 2 Bäder</b><small>für C</small></div><div class="u-side"><b>4'030</b><span class="pill warn">nur noch 2</span></div></li></ul></div><p class="note">Puffer zum Budget: 390 (A), 390 (B), 170 (C). Kleinere Typen (Gold, 5 Pers.) sind für diese Daten nicht mehr frei.</p><div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/imperia/campingplatz-sanremo/villaggio-dei-fiori" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/villaggio-dei-fiori-san-remo/7eff50f5-9e87-3a29-b3ac-0adf5b960803" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="giuele" data-plan="b" data-a="2570" data-b="2570" data-c="3360" data-hc="4.0" data-beach="1500" data-stars="3" data-i="9">
+<summary><div class="srow">
+  <div class="r-main"><h3>Villaggio di Giuele</h3><p class="sub"><b class="ptag">Plan B</b> · Finale Ligure · 3★</p></div>
+  <div class="r-price"><b class="pv">2'570</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: 1,5 km, Shuttle</span><span class="chip-s">Fahrt ca. 6 h</span><span class="chip-s">HolidayCheck 4,0</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="gal" role="group" aria-label="Unterkünfte und Bilder von Villaggio di Giuele"><figure style="--w:300px" data-fam="AB"><button class="zoom" type="button" aria-label="2-Zimmer-Bungalow gross anzeigen"><img src="img/12.jpg" width="410" height="274" alt="2-Zimmer-Bungalow" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>2-Zi-Bungalow</b><br>2/4 Pers., Klima<br>CHF 2&#x27;570 je Familie</figcaption></figure><figure style="--w:300px" data-fam="C"><button class="zoom" type="button" aria-label="3-Zimmer-Luxus-Bungalow gross anzeigen"><img src="img/13.jpg" width="410" height="274" alt="3-Zimmer-Luxus-Bungalow" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>3-Zi-Luxus-Bungalow</b><br>4/6 Pers., Klima<br>CHF 3&#x27;360</figcaption></figure><figure style="--w:340px"><button class="zoom" type="button" aria-label="Pool des Feriendorfs gross anzeigen"><img src="img/14.jpg" width="562" height="376" alt="Pool des Feriendorfs" loading="lazy" decoding="async"></button><figcaption> <b>Pool</b><br>des Feriendorfs</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p><dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.05/10 (680 Bewertungen), Pool und Kinderbecken</dd></div><div class="r"><dt>Strand</dt><dd>Meer ca. 1,5 km, Gratis-Shuttle zum Strand. <b>Kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Mini-Club, Animation im Sommer, Abendshows</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Supermarkt. Frühstück laut Gästebericht, Halbpension offen</dd></div><div class="r"><dt>Frei</dt><dd>9 Typen angezeigt, Anzahl pro Typ unbekannt</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>4,0 / 6</b>, 11 Bewertungen, 97 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-finale-ligure/4bd67220-73aa-309b-9027-e5306013e6e8" target="_blank" rel="noopener noreferrer">Ort Finale Ligure Ø 4,4 / 6</a></dd></div></dl><div class="card-in"><h4>Weitere Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Ferienwohnung B</b><small>1 Zi, 4 Pers.</small></div><div class="u-side"><b>2'130</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung C Superior</b><small>1 Zi, 4 Pers.</small></div><div class="u-side"><b>2'560</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung D Superior, Klima</b><small>1 Zi, 4 Schlafplätze, 6 Pers.</small></div><div class="u-side"><b>2'840</b></div></li></ul></div><p class="note">Preise mit Angebot (minus 26 %), Stand 28.11.2026. Flächen nicht angegeben.</p><div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-finale-ligure/il-villaggio-di-giuele-eurocamping-calvisio" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.eurocampings.co.uk/italien/liguria/savona/finale-ligure/camping-il-villaggio-di-giuele-104676/" target="_blank" rel="noopener noreferrer">Eurocampings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/il-villagio-di-giuele-residenza/40d32e49-4a2a-30ab-8557-f1f3c47ec2e8" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="baciccia" data-plan="b" data-a="2340" data-b="2670" data-c="2840" data-hc="" data-beach="500" data-stars="3" data-i="10" data-c2="1">
+<summary><div class="srow">
+  <div class="r-main"><h3>Camping Baciccia</h3><p class="sub"><b class="ptag">Plan B</b> · Ceriale · 3★</p></div>
+  <div class="r-price"><b class="pv">2'340</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: 500 m, Shuttle</span><span class="chip-s">Fahrt 5,5 bis 6 h</span><span class="chip-s">HolidayCheck: keine Note</span><span class="pill warn" data-only="C" hidden>Für C nur 2 Zimmer</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="gal" role="group" aria-label="Unterkünfte und Bilder von Camping Baciccia"><figure style="--w:300px" data-fam="A"><button class="zoom" type="button" aria-label="Mobilheim Family gross anzeigen"><img src="img/15.jpg" width="675" height="573" alt="Mobilheim Family" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Mobilheim Family</b><br>35 m²<br>CHF 2&#x27;340</figcaption></figure><figure style="--w:300px" data-fam="B"><button class="zoom" type="button" aria-label="Mobilheim Superior gross anzeigen"><img src="img/16.jpg" width="675" height="573" alt="Mobilheim Superior" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Mobilheim Superior</b><br>40 m²<br>CHF 2&#x27;670</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p><dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.85/10 (276 Bewertungen), Pool, Tennis</dd></div><div class="r"><dt>Strand</dt><dd>Meer 500 m, Shuttle zum Privatstrand. <b>Kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation und Abendunterhaltung im Sommer</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd><b>7 Einheiten</b> für 24.07. bis 07.08. (gesucht: 2 Erw. + 3 Kinder)</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Noch keine</b> Bewertungen<br><a href="https://www.holidaycheck.de/dh/hotels-ceriale/a1398e58-3c4b-33ad-b84d-3b469402e846" target="_blank" rel="noopener noreferrer">Ort Ceriale Ø 5,4 / 6</a></dd></div></dl><div class="card-in"><h4>Alle Einheiten</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Mobilheim Family</b><small>35 m², 2 Zi, 5 Pers.</small></div><div class="u-side"><b>2'340</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 4</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'410</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 3</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'600</b></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Mobilheim Superior</b><small>40 m², 2 Zi, 5 Pers.</small></div><div class="u-side"><b>2'670</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 1 und 2</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'800</b></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Bungalow-Chalet</b><small>Fläche k.A., 2 Zi, 6 Pers.</small></div><div class="u-side"><b>2'840</b></div></li></ul></div><p class="note">Alle mit Klimaanlage. Preise für 5 Personen. Für C gibt es hier nur 2-Zimmer-Einheiten.</p><div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-ceriale-sv-/bungalow-camping-baciccia" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-bungalows-baciccia/5b08c323-078b-3129-89fa-337b8cddd218" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="bellavista" data-plan="b" data-a="2450" data-b="2450" data-c="2310" data-hc="" data-beach="1500" data-stars="3" data-i="11" data-c2="1">
+<summary><div class="srow">
+  <div class="r-main"><h3>Camping Bella Vista</h3><p class="sub"><b class="ptag">Plan B</b> · Albenga · 3★</p></div>
+  <div class="r-price"><b class="pv">2'450</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: 1,5 km</span><span class="chip-s">Fahrt 5,5 bis 6 h</span><span class="chip-s">HolidayCheck: keine Note</span><span class="pill warn" data-only="C" hidden>Für C nur 2 Zimmer</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="gal" role="group" aria-label="Unterkünfte und Bilder von Camping Bella Vista"><figure style="--w:300px" data-fam="AB"><button class="zoom" type="button" aria-label="Chalet Luxe gross anzeigen"><img src="img/17.jpg" width="365" height="274" alt="Chalet Luxe" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>Chalet Luxe</b><br>24 m², 2 Zi, Klima<br>CHF 2&#x27;450 je Familie</figcaption></figure><figure style="--w:300px" data-fam="C"><button class="zoom" type="button" aria-label="Hütte gross anzeigen"><img src="img/18.jpg" width="365" height="274" alt="Hütte" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>Hütte</b><br>24 m², 2 Zi, 3/5 Pers., Klima<br>CHF 2&#x27;310</figcaption></figure><figure style="--w:340px"><button class="zoom" type="button" aria-label="Pool mit Blick auf die Berge gross anzeigen"><img src="img/19.jpg" width="500" height="376" alt="Pool mit Blick auf die Berge" loading="lazy" decoding="async"></button><figcaption> <b>Pool</b><br>mit Blick auf die Berge</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p><dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.86/10 (331 Bewertungen), 2 Pools, Blumengarten</dd></div><div class="r"><dt>Strand</dt><dd>Meer ca. 1,5 km, <b>kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation, Abendveranstaltungen, Spielplatz</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Pizzeria, Bar, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd>Für 5 Personen <b>nur 1 Hütte</b>. Für 4 Personen 5 Typen. Insgesamt nur 14 Mietunterkünfte</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Noch keine</b> Bewertungen<br><a href="https://www.holidaycheck.de/dh/hotels-ceriale/a1398e58-3c4b-33ad-b84d-3b469402e846" target="_blank" rel="noopener noreferrer">Ort Ceriale Ø 5,4 / 6</a></dd></div></dl><div class="card-in"><h4>Weitere Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Coco-Sweet</b><small>16 m², ohne WC und Klima, 3/4 Pers.</small></div><div class="u-side"><b>1'640</b></div></li><li class="unit"><div class="u-main"><b>Hütte</b><small>24 m², 2 Zi, Klima, 4 Pers. (max 5)</small></div><div class="u-side"><b>2'190</b></div></li><li class="unit"><div class="u-main"><b>Coco Sweet Luxe</b><small>17,5 m², Klima, 3/4 Pers.</small></div><div class="u-side"><b>2'450</b></div></li></ul></div><p class="note">Preise für 4 Personen inklusive. Stand 28.11.2026. Für C gibt es hier nur 2-Zimmer-Einheiten.</p><div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-albenga/camping-bella-vista" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.eurocampings.co.uk/italien/liguria/savona/albenga/camping-bella-vista-104681/" target="_blank" rel="noopener noreferrer">Eurocampings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-bella-vista/00f964c8-96f9-4ba2-b8c1-be56f1ef18d9" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="mediterraneo" data-plan="c" data-a="3460" data-b="3680" data-c="3880" data-hc="5.0" data-beach="25" data-stars="5" data-i="12">
+<summary><div class="srow">
+  <div class="r-main"><h3>Mediterraneo</h3><p class="sub"><b class="ptag">Plan C</b> · Cavallino-Treporti · 5★</p></div>
+  <div class="r-price"><b class="pv">3'460</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Sand, unter 25 m</span><span class="chip-s">Fahrt ca. 7 h 10</span><span class="chip-s">HolidayCheck 5,0</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Lux</b><small>2 Zi, 6 Pers.</small></div><div class="u-side"><b>3'460</b><span class="pill good">Puffer 740</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Premium Lounge</b><small>2 Zi, 5 Pers.</small></div><div class="u-side"><b>3'680</b><span class="pill good">Puffer 520</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Premium Relax</b><small>3 Zi, 7 Pers.</small></div><div class="u-side"><b>3'880</b><span class="pill good">Puffer 320</span></div></li></ul></div><dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, VacanceSelect 9.1/10</dd></div><div class="r"><dt>Strand</dt><dd>Sandstrand, unter 25 m, laut Beschreibung bewacht</dd></div><div class="r"><dt>Wasser</dt><dd>Beheizte Pools, Infinity-Pool, Aquapark mit 7 Rutschen, Whirlpool</dd></div><div class="r"><dt>Kinder</dt><dd>Miniclub, Kinderclub, Junior Club. Kinderdisco laut HolidayCheck, bei VacanceSelect nicht aufgeführt</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h 10 bis Punta Sabbioni</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,0 / 6</b>, 208 Bewertungen, 80 % empfehlen</dd></div></dl><div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> gepflegte Anlage, Strand und Poolbereich gelobt, neue Wohneinheiten, angenehme Atmosphäre.</p><p><b>Negativ:</b> viele ältere Einheiten brauchen Renovierung, Sanitäranlagen teils unsauber, wenig Platz zwischen den Stellplätzen, Preis-Leistung für einige nicht mehr stimmig.</p></div><p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage.</p><div class="links"><a class="btn" href="https://www.campingmediterraneo.it" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/mediterraneo-camping-village?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-village-mediterraneo/510f7b6a-9649-36f2-9932-847ddb33d35f" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="sanfrancesco" data-plan="c" data-a="3070" data-b="3290" data-c="3600" data-hc="3.2" data-beach="400" data-stars="5" data-i="13">
+<summary><div class="srow">
+  <div class="r-main"><h3>Villaggio San Francesco</h3><p class="sub"><b class="ptag">Plan C</b> · Caorle · 5★</p></div>
+  <div class="r-price"><b class="pv">3'070</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Sand, ca. 400 m</span><span class="chip-s">Fahrt ca. 7 h 10</span><span class="chip-s">HolidayCheck 3,2</span><span class="pill warn">Strandabstand vor Buchung klären</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Lux</b><small>2 Zi, 6 Pers.</small></div><div class="u-side"><b>3'070</b><span class="pill good">Puffer 1&#x27;130</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Comfort</b><small>2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'290</b><span class="pill good">Puffer 910</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Premium I</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'600</b><span class="pill good">Puffer 600</span></div></li></ul></div><dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, VacanceSelect 8.6/10, sehr grosse Anlage</dd></div><div class="r"><dt>Strand</dt><dd>Heller Sandstrand. <b>VacanceSelect: direkt am Meer, HolidayCheck: rund 400 m (7 Min.).</b> Vor Buchung klären</dd></div><div class="r"><dt>Wasser</dt><dd>Beheizter Aussenpool, Rutsche, Aquapark laut Angaben</dd></div><div class="r"><dt>Kinder</dt><dd>Miniclub, Kinderclub, Spielplatz. Minidisco nicht aufgeführt</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h 10 (7 h 8 min) bis Caorle</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>3,2 / 6</b>, 206 Bewertungen</dd></div></dl><div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> Sandstrand gelobt, Stammgäste kommen seit Jahren, mit Frühbucherpreis für einzelne Gäste noch akzeptabel.</p><p><b>Negativ:</b> hohe Zusatzkosten (Liegen, Schirme, Upgrades), Preise gestiegen, Ferienhäuser veraltet und eng, Strand voll, Check-in erst ab 17 Uhr, Unmut seit dem Eigentümerwechsel.</p></div><p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage. Comfort mit 3 Zimmern: laut Online-Beschreibung 29 m².</p><div class="links"><a class="btn" href="https://www.villaggiosanfrancesco.com/en" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/villaggio-san-francesco?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-san-francesco-villaggio/1a704ada-34ca-3259-94b7-fa8241c358d2" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="residencevillage" data-plan="c" data-a="3510" data-b="3520" data-c="3960" data-hc="3.8" data-beach="25" data-stars="5" data-i="14">
+<summary><div class="srow">
+  <div class="r-main"><h3>Residence Village</h3><p class="sub"><b class="ptag">Plan C</b> · Cavallino-Treporti · 5★</p></div>
+  <div class="r-price"><b class="pv">3'510</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Sand, unter 25 m</span><span class="chip-s">Fahrt ca. 7 h 10</span><span class="chip-s">HolidayCheck 3,8</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Comfort</b><small>2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'510</b><span class="pill good">Puffer 690</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Maxi Caravan Pretty XL</b><small>2 Zi, 5 Pers.</small></div><div class="u-side"><b>3'520</b><span class="pill good">Puffer 680</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Maxi Caravan Easy 3R</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'960</b><span class="pill warn">Puffer 240</span></div></li></ul></div><dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, VacanceSelect 8.5/10, unter 300 Einheiten</dd></div><div class="r"><dt>Strand</dt><dd>Hoteleigener Sandstrand, unter 25 m, Liegen und Schirme kostenpflichtig</dd></div><div class="r"><dt>Wasser</dt><dd>Aussenpool, Whirlpool, Aquapark mit 6 Rutschen</dd></div><div class="r"><dt>Kinder</dt><dd>Miniclub, Kinderclub, Spielplatz. Minidisco nur in der Platzbeschreibung</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h 10 bis Cavallino</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>3,8 / 6</b>, 86 Bewertungen, 53 % empfehlen</dd></div></dl><div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> saubere, gepflegte Anlage, Restaurant mehrfach gelobt, Lage direkt am Meer, vielseitiger Pool- und Spielbereich für Kinder.</p><p><b>Negativ:</b> Liegen am Pool extra und oft belegt, Poolsperre über Mittag (laut Gästen 13 bis 15 Uhr), mehrere Stunden Wartezeit bei der Schlüsselübergabe, wirkt für manche eher wie 3 als wie 5 Sterne.</p></div><p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage. C ist ein Maxi Caravan: Grösse vorher klären.</p><div class="links"><a class="btn" href="https://www.residencevillage.com" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/residence-village?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/residence-village/96a54325-606d-3a35-8a80-2e9a324faec4" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="villagecavallino" data-plan="c" data-a="3070" data-b="3070" data-c="3410" data-hc="3.6" data-beach="75" data-stars="4" data-i="15">
+<summary><div class="srow">
+  <div class="r-main"><h3>Camping Village Cavallino</h3><p class="sub"><b class="ptag">Plan C</b> · Cavallino-Treporti · 4★</p></div>
+  <div class="r-price"><b class="pv">3'070</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Sand, ca. 75 m</span><span class="chip-s">Fahrt ca. 7 h 10</span><span class="chip-s">HolidayCheck 3,6</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Comfort</b><small>2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'070</b><span class="pill good">Puffer 1&#x27;130</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Lux</b><small>2 Zi, 6 Pers.</small></div><div class="u-side"><b>3'070</b><span class="pill good">Puffer 1&#x27;130</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Comfort</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'410</b><span class="pill good">Puffer 790</span></div></li></ul></div><dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne, VacanceSelect 8.3/10, unter 300 Einheiten</dd></div><div class="r"><dt>Strand</dt><dd>Hoteleigener Sandstrand, ca. 75 m (5 Min.). Sonnenschirme laut Gästen verboten</dd></div><div class="r"><dt>Wasser</dt><dd>Innen- und Aussenpool, Aquapark mit 4 Rutschen, Kinder- und Babybecken</dd></div><div class="r"><dt>Kinder</dt><dd>Miniclub, Kinderclub, Kinderdisco laut HolidayCheck, bei VacanceSelect nicht aufgeführt</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h 10 bis Cavallino</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>3,6 / 6</b>, 153 Bewertungen, 45 % empfehlen</dd></div></dl><div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> Restaurant und Sauberkeit des Platzes gelobt, freundliches Personal und Animationsteam, übersichtlicher Platz.</p><p><b>Negativ:</b> Animation teils sehr laut bis spät, wenig Schatten am Pool, viele Zusatzkosten, an Mobilheimen Mängel gemeldet (Ameisen, Reinigung, Rohrbruch).</p></div><p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage.</p><div class="links"><a class="btn" href="https://www.campingcavallino.com" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/village-cavallino?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-village-cavallino/026dd710-9e95-3654-8e42-06b2a758e9bd" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="rimini" data-plan="c" data-a="3070" data-b="3190" data-c="3210" data-hc="5.1" data-beach="50" data-stars="4" data-i="16">
+<summary><div class="srow">
+  <div class="r-main"><h3>Club del Sole Rimini</h3><p class="sub"><b class="ptag">Plan C</b> · Viserba bei Rimini · 4★</p></div>
+  <div class="r-price"><b class="pv">3'070</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Sand, ca. 50 m</span><span class="chip-s">Fahrt ca. 7 h 25</span><span class="chip-s">HolidayCheck 5,1</span><span class="pill warn">Nur 5 Einheiten frei, schnell anfragen</span></div>
+</div></summary>
+<div class="rbody" data-gallery><div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Premium Lounge Compact</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'070</b><span class="pill good">Puffer 1&#x27;130</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Premium, 2 Bäder</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'190</b><span class="pill good">Puffer 1&#x27;010</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Premium Lounge 3 bed</b><small>3 Zi, 7 Pers.</small></div><div class="u-side"><b>3'210</b><span class="pill good">Puffer 990</span></div></li></ul></div><dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne, VacanceSelect 8.6/10, unter 500 Einheiten, meist Mobilhomes</dd></div><div class="r"><dt>Strand</dt><dd>Hoteleigener Sandstrand, ca. 50 m, Strasse dazwischen. Liegen und Schirme kostenpflichtig</dd></div><div class="r"><dt>Wasser</dt><dd>Aussenpool, Whirlpool, kein Aquapark</dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclub, Spielplatz, Minidisco. Animation nur auf Italienisch</dd></div><div class="r"><dt>Fahrt</dt><dd>7 h 23 min (ADAC)</dd></div><div class="r"><dt>Frei</dt><dd><b>Nur 5 Einheiten</b> für 24.07. bis 07.08.</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,1 / 6</b>, 96 Bewertungen, 95 % empfehlen</dd></div></dl><div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> sauber und gepflegt, viel Abstand zwischen den Häusern, geräumige Mobilhomes, freundliches Personal, Beach Club und Pool gelobt.</p><p><b>Negativ:</b> Animation nur auf Italienisch, nicht auf deutsche Gäste ausgerichtet, Frühstück wenig abwechslungsreich, Matratzen teils nicht sauber. Teilnoten Zimmer 2,4 und Service 2,7.</p></div><p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage. Nur 5 Einheiten insgesamt frei: schnell anfragen.</p><div class="links"><a class="btn" href="https://www.clubdelsole.com/en/destinations/emilia-romagna-romagna-coast-and-bologna/rimini-family-village" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/club-del-sole-rimini-family-resort?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/club-del-sole-rimini-family-resort/c7e86470-5a96-4079-8943-236b1768b367" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="club-del-sole-marina" data-plan="c" data-a="2460" data-b="2590" data-c="2950" data-hc="4.8" data-beach="150" data-stars="4" data-i="17">
+<summary><div class="srow">
+  <div class="r-main"><h3>Club del Sole Marina</h3><p class="sub"><b class="ptag">Plan C</b> · Punta Marina bei Ravenna · 4★</p></div>
+  <div class="r-price"><b class="pv">2'460</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Sand, ca. 150 m</span><span class="chip-s">Fahrt ca. 7 h, geschätzt</span><span class="chip-s">HolidayCheck 4,8</span></div>
+</div></summary>
+<div class="rbody" data-gallery><dl class="kv"><div class="r"><dt>Strand</dt><dd>Sand, ca. 150 m</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h, geschätzt</dd></div><div class="r"><dt>Bewertung</dt><dd>4,8 / 6 (157 Bewertungen)</dd></div><div class="r"><dt>Frei</dt><dd>Frei</dd></div></dl><div class="links"><a class="btn" href="https://www.clubdelsole.com/en/destinations/emilia-romagna-romagna-coast-and-bologna/marina-family-village" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/club-del-sole-marina-family-resort?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/club-del-sole-marina-family-resort/17f3890b-1b37-3dec-a8a4-be6ca06e4c46" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+<details class="row" id="club-del-sole-vigna-sul-mar" data-plan="c" data-a="1970" data-b="2040" data-c="2480" data-hc="4.2" data-beach="25" data-stars="4" data-i="18">
+<summary><div class="srow">
+  <div class="r-main"><h3>Club del Sole Vigna sul Mar</h3><p class="sub"><b class="ptag">Plan C</b> · Lido di Pomposa · 4★</p></div>
+  <div class="r-price"><b class="pv">1'970</b></div>
+  <span class="chev" aria-hidden="true"></span>
+  <div class="r-chips"><span class="pill puf"></span><span class="chip-s">Strand: Sand, unter 25 m</span><span class="chip-s">Fahrt ca. 7 h, geschätzt</span><span class="chip-s">HolidayCheck 4,2</span></div>
+</div></summary>
+<div class="rbody" data-gallery><dl class="kv"><div class="r"><dt>Strand</dt><dd>Sand, unter 25 m</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h, geschätzt</dd></div><div class="r"><dt>Bewertung</dt><dd>4,2 / 6 (209 Bewertungen)</dd></div><div class="r"><dt>Frei</dt><dd>Frei</dd></div></dl><div class="links"><a class="btn" href="https://www.clubdelsole.com/en/destinations/emilia-romagna-romagna-coast-and-bologna/vigna-sul-mar-family-camping-village" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/club-del-sole-vigna-sul-mar-family-collection?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/vigna-sul-mar-camping-village/76082b9f-502a-3d4e-9510-15c7d1a0296b" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+</details>
+  </div>
+  <div class="empty" id="empty" hidden><p>Kein Platz passt zu diesen Filtern.</p><button type="button" class="btn alt" data-reset>Filter zurücksetzen</button></div>
+
+  <div class="pextra" data-plan="all">
+    <div class="card-in goto"><h4>Mehr zu den Plänen</h4>
+      <p class="small">Hinweise zu den Preisen, frühere Termine und die ausgeschiedenen Plätze stehen im jeweiligen Plan.</p>
+      <div class="links tight"><button type="button" class="btn alt" data-gotab="a">Plan A</button><button type="button" class="btn alt" data-gotab="b">Plan B</button><button type="button" class="btn alt" data-gotab="c">Plan C</button></div>
+    </div>
+  </div>
+  <div class="pextra" data-plan="a" hidden>
     <div class="card-in dates-card" id="termine">
-      <h4>Frühere Termine</h4>
-      <p class="small">Früher ist günstiger. Termin wählen, die Preise gelten für die oben gewählte Familie.</p>
-      <div class="dates" role="group" aria-label="Termin wählen">
-        <button type="button" data-d="0" aria-pressed="false"><b>Sa 03.07.</b><small>bis 17.07.</small></button>
-        <button type="button" data-d="1" aria-pressed="false"><b>Sa 10.07.</b><small>bis 24.07.</small></button>
-        <button type="button" data-d="2" aria-pressed="false"><b>Sa 17.07.</b><small>bis 31.07.</small></button>
-        <button type="button" data-d="3" aria-pressed="true"><b>Sa 24.07.</b><small>bis 07.08.</small></button>
-      </div>
-      <ul class="units dlist"><li class="drow" data-a="2470,2670,2790,2840" data-b="2840,3060,3200,3270" data-c="3370,3640,3810,3890">
+  <h4>Früher anreisen spart Geld</h4>
+  <p class="small">Termin wählen, die Preise gelten für die oben gewählte Familie.</p>
+  <div class="dates" role="group" aria-label="Termin wählen">
+    <button type="button" data-d="0" aria-pressed="false"><b>Sa 03.07.</b><small>bis 17.07.</small></button>
+    <button type="button" data-d="1" aria-pressed="false"><b>Sa 10.07.</b><small>bis 24.07.</small></button>
+    <button type="button" data-d="2" aria-pressed="false"><b>Sa 17.07.</b><small>bis 31.07.</small></button>
+    <button type="button" data-d="3" aria-pressed="true"><b>Sa 24.07.</b><small>bis 07.08.</small></button>
+  </div>
+  <ul class="units dlist"><li class="drow" data-a="2470,2670,2790,2840" data-b="2840,3060,3200,3270" data-c="3370,3640,3810,3890">
   <div class="u-main"><b><a href="#farret">Le Club Farret</a></b><small>Casa, Jungle, Pirates</small></div>
   <div class="u-side"><b><span class="dv">0</span></b><span class="pill dsave"></span></div>
 </li><li class="drow" data-a="2670,3060,3220,3450" data-b="2770,3190,3350,3580" data-c="3060,3450,3610,3840">
@@ -463,356 +574,19 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
   <div class="u-main"><b><a href="#saintececile">Domaine Sainte Cécile</a></b><small>Pop Art, Pop Art, Florès</small></div>
   <div class="u-side"><b><span class="dv">0</span></b><span class="pill dsave"></span></div>
 </li></ul>
-      <p class="note">Preis in CHF pro Familie für 14 Nächte, ohne Kurtaxe. Farret C: Pirates (3 Zi, 31 m²) an allen vier Terminen frei, Uma Beach (3 Zi, Fläche nicht angegeben) wäre günstiger, ist aber nur noch in wenigen Einheiten frei. Sainte Cécile: A und B bei den früheren Terminen Pop Art (Lodge nur am 24.07. frei).</p>
-    </div>
-
+  <p class="note">Preis in CHF pro Familie für 14 Nächte, ohne Kurtaxe. Farret C: Pirates (3 Zi, 31 m²) an allen vier Terminen frei, Uma Beach (3 Zi, Fläche nicht angegeben) wäre günstiger, ist aber nur noch in wenigen Einheiten frei. Sainte Cécile: A und B bei den früheren Terminen Pop Art (Lodge nur am 24.07. frei).</p>
+</div>
     <details class="excl card-in"><summary>Geprüft, ausgeschieden <span class="cnt">7</span></summary><ul class="units"><li class="unit"><div class="u-main"><b>Sérignan Plage</b><small>Strand direkt, 5 Sterne</small></div><div class="u-side why">günstigstes Cottage CHF 4&#x27;920, über Budget</div></li><li class="unit"><div class="u-main"><b>Pré Catalan</b></div><div class="u-side why">Strand 1,5 km entfernt</div></li><li class="unit"><div class="u-main"><b>Charlemagne (Les Méditerranées)</b><small>Marseillan-Plage</small></div><div class="u-side why">Strand 300 m entfernt</div></li><li class="unit"><div class="u-main"><b>Franqui Plage</b><small>Leucate</small></div><div class="u-side why">keine Klimaanlage</div></li><li class="unit"><div class="u-main"><b>Le Brasilia</b><small>Canet-en-Roussillon, 5 Sterne</small></div><div class="u-side why">24.07. bis 07.08. nichts frei, nur versetzte Einzeltage</div></li><li class="unit"><div class="u-main"><b>Gard</b><small>Region</small></div><div class="u-side why">im Portal keine Plätze am Strand</div></li><li class="unit"><div class="u-main"><b>Côte d&#x27;Azur (Saint-Aygulf, Fréjus)</b><small>Region</small></div><div class="u-side why">Nizza 7 h 17, Fréjus und Saint-Aygulf rund 8 h (geschätzt), Plätze und Preise nicht geprüft</div></li></ul><p class="note">Stand 28.11.2026, Daten 24.07. bis 07.08.2027. Les Sables d&#x27;Or, Tamaris und Bleu Marine wurden ebenfalls angeschaut und passen nicht zu den Vorgaben.</p></details>
-
-    <h3 class="sub-h">Die Plätze im Detail</h3>
-    <div class="camps">
-      <article class="camp" id="farret" data-gallery>
-  <header class="camp-h"><div><h3>Le Club Farret</h3><p class="sub">Vias Plage, 5 Sterne</p></div><span class="tag-plan">Plan A</span></header>
-  <div class="banner"><button class="zoom" type="button" aria-label="Pool und Cottages im Club Farret gross anzeigen"><img src="img/00.jpg" width="548" height="215" alt="Pool und Cottages im Club Farret" loading="lazy" decoding="async"></button></div>
-  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Le Club Farret"><figure style="--w:270px" data-fam="A"><button class="zoom" type="button" aria-label="Casa Beach gross anzeigen"><img src="img/01.jpg" width="267" height="182" alt="Casa Beach" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Casa Beach</b><br>2 Zi, 4/6 Pers.<br>CHF 2&#x27;840, wenige frei</figcaption></figure><figure style="--w:270px" data-fam="B"><button class="zoom" type="button" aria-label="Jungle Beach gross anzeigen"><img src="img/02.jpg" width="267" height="182" alt="Jungle Beach" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Jungle Beach</b><br>28 m², 2 Zi<br>CHF 3&#x27;270</figcaption></figure><figure class="gcard" style="--w:270px" data-fam="C"><figcaption><span class="badge sm c">C</span> <b>Pirates</b><br>31 m², 3 Zi, 6 Pers.<br>CHF 3&#x27;890, wenige frei<br>Kein Bild vorhanden. Coco Beach (2 Zi, 26 m²) hat nur 2 Zimmer.</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
-  
-  
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, 8.7/10 (3'747 Bewertungen), offen 08.04. bis 26.09.</dd></div><div class="r"><dt>Strand</dt><dd>Direkter Zugang</dd></div><div class="r"><dt>Wasser</dt><dd>3 Badebereiche, Aquadôme mit Rutschen</dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclubs von Babies bis Teens</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Bar, Imbiss, Bäckerei, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,9 / 6</b>, 21 Bewertungen, 98 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-vias/cf30fd0b-f2e3-3e80-ac01-64f38730472f" target="_blank" rel="noopener noreferrer">Ort Vias Ø 5,1 / 6</a></dd></div></dl>
-  
-  
-  <p class="note">Uma Beach (3 Zi, Fläche nicht angegeben) wäre für C günstiger, CHF 2'780, ist aber nur noch in wenigen Einheiten frei. Frühere Termine ab 03.07. sind rund 13 % günstiger.</p>
-  <div class="links"><a class="btn" href="https://www.yellohvillage.de/camping/le_club_farret" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.yellohvillage.de/camping/le_club_farret/unsere_mietunterkuenfte?date_start=24/07/2027&amp;date_end=07/08/2027&amp;hebergement=rental&amp;nb_personnes=5" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-le-club-farret-yelloh-village/c2395f96-d045-37d2-92ff-6f7ed3991db5" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="sablons" data-gallery>
-  <header class="camp-h"><div><h3>Les Sablons</h3><p class="sub">Portiragnes Plage, 5 Sterne</p></div><span class="tag-plan">Plan A</span></header>
-  
-  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Les Sablons"><figure style="--w:340px" data-fam="A"><button class="zoom" type="button" aria-label="Mobilheim Confort 4 Personen gross anzeigen"><img src="img/04.jpg" width="486" height="354" alt="Mobilheim Confort 4 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>MH Confort</b><br>20 m², 2 Zi, 4 Pers.<br>CHF 3&#x27;450</figcaption></figure><figure style="--w:340px" data-fam="B"><button class="zoom" type="button" aria-label="Mobilheim Confort Plus 4 Personen gross anzeigen"><img src="img/05.jpg" width="486" height="354" alt="Mobilheim Confort Plus 4 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>MH Confort Plus</b><br>24 m², 2 Zi, 4 Pers.<br>CHF 3&#x27;580</figcaption></figure><figure style="--w:340px" data-fam="C"><button class="zoom" type="button" aria-label="Mobilheim Confort 6 Personen gross anzeigen"><img src="img/06.jpg" width="486" height="354" alt="Mobilheim Confort 6 Personen" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>MH Confort</b><br>30 m², 3 Zi, 6 Pers.<br>CHF 3&#x27;840</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
-  
-  
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, 9.0/10 (368 Bewertungen), offen 31.03. bis 01.10.</dd></div><div class="r"><dt>Strand</dt><dd>Direkter Zugang, feiner Sand</dd></div><div class="r"><dt>Wasser</dt><dd>Wasserpark mit Rutsche, beheizte Pools innen und aussen</dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclub und Teenclub</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Bar, Laden, Brotdepot. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,5 / 6</b>, 35 Bewertungen, 100 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-portiragnes-plage/a5749f8d-bd4b-3204-b599-7cc813027e3e" target="_blank" rel="noopener noreferrer">Ort Portiragnes Plage Ø 5,1 / 6</a></dd></div></dl>
-  <div class="card-in"><h4>Weitere Einheiten im Budget</h4><ul class="units"><li class="unit"><div class="u-main"><b>MH Prestige</b><small>26 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'840</b><span class="pill good">Puffer 360</span></div></li><li class="unit"><div class="u-main"><b>Chalet Confort</b><small>34 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'910</b><span class="pill good">Puffer 290</span></div></li><li class="unit"><div class="u-main"><b>MH Confort Plus</b><small>27 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>4'150</b><span class="pill good">Puffer 50</span></div></li></ul></div>
-  
-  <p class="note">Alle mit Klimaanlage, 14 Nächte 24.07. bis 07.08. Gratis stornierbar bis 30 Tage vor Anreise.</p>
-  <div class="links"><a class="btn" href="https://www.campings.com/fr/camping/camping-sunelia-les-sablons-78104" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.campings.com/fr/camping/camping-sunelia-les-sablons-78104#booking?capacity=%7B%22adult%22%3A2%2C%22child%22%3A0%2C%22baby%22%3A0%2C%22pet%22%3A0%7D&amp;checkInDate=2027-07-24&amp;night=14" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-les-sablons/ce0d586a-823f-3914-ae09-c39760c5ea09" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="saintececile" data-gallery>
-  <header class="camp-h"><div><h3>Domaine Sainte Cécile</h3><p class="sub">bei Vias, 4 Sterne</p></div><span class="tag-plan">Plan A</span></header>
-  
-  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Domaine Sainte Cécile"><figure style="--w:270px" data-fam="A"><button class="zoom" type="button" aria-label="Lodge gross anzeigen"><img src="img/07.jpg" width="267" height="182" alt="Lodge" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Lodge</b><br>28 m², 2 Zi<br>CHF 2&#x27;600</figcaption></figure><figure style="--w:270px" data-fam="B"><button class="zoom" type="button" aria-label="Pop Art gross anzeigen"><img src="img/08.jpg" width="268" height="182" alt="Pop Art" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Pop Art</b><br>28 m², 2 Zi<br>CHF 2&#x27;810</figcaption></figure><figure style="--w:270px" data-fam="C"><button class="zoom" type="button" aria-label="Florès gross anzeigen"><img src="img/09.jpg" width="271" height="182" alt="Florès" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>Florès</b><br>35 m², 3 Zi<br>CHF 2&#x27;970</figcaption></figure><figure style="--w:270px"><button class="zoom" type="button" aria-label="Pampa gross anzeigen"><img src="img/10.jpg" width="271" height="182" alt="Pampa" loading="lazy" decoding="async"></button><figcaption> <b>Pampa</b><br>40 m², 3 Zi, 2 Bäder<br>CHF 3&#x27;390</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
-  
-  
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne, 9.0/10 (731 Bewertungen), 124 Unterkünfte, ruhig</dd></div><div class="r"><dt>Strand</dt><dd>500 m zu Fuss, <b>kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclubs, Erlebnisbad mit Rutschen, abends Dinnershows</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant (Aufpreis), Snack-Bar mit Takeaway, Food Caravans. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Kein Eintrag</b> gefunden<br><a href="https://www.holidaycheck.de/dh/hotels-vias/cf30fd0b-f2e3-3e80-ac01-64f38730472f" target="_blank" rel="noopener noreferrer">Ort Vias Ø 5,1 / 6</a></dd></div></dl>
-  <div class="card-in"><h4>Alle Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Lodge</b><small>28 m², 2 Zi, 4 Pers.</small></div><div class="u-side"><b>2'600</b></div></li><li class="unit"><div class="u-main"><b>Pop Art</b><small>28 m², 2 Zi, 4/5 Pers.</small></div><div class="u-side"><b>2'810</b></div></li><li class="unit"><div class="u-main"><b>Florès</b><small>35 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>2'970</b><span class="pill warn">wenige frei</span></div></li><li class="unit"><div class="u-main"><b>Pampa</b><small>40 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'390</b><span class="pill warn">2 Bäder, wenige frei</span></div></li><li class="unit"><div class="u-main"><b>Mahana</b><small>40 m², 3 Zi, 6 Pers.</small></div><div class="u-side"><b>4'130</b><span class="pill warn">2 Bäder</span></div></li></ul></div>
-  
-  <p class="note">Bei den früheren Terminen ist für A und B die Lodge nicht frei, dort gilt Pop Art.</p>
-  <div class="links"><a class="btn" href="https://www.yellohvillage.de/camping/domaine_sainte_cecile" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.yellohvillage.de/camping/domaine_sainte_cecile/unsere_mietunterkuenfte?date_start=24/07/2027&amp;date_end=07/08/2027&amp;hebergement=rental&amp;nb_personnes=5" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article>
-    </div>
+    <details class="excl card-in"><summary>Hinweise zu den Preisen</summary><p class="note">Preise in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), ohne Kurtaxe und Extras. Preise am 28.11.2026 bei den Anbietern abgelesen. HolidayCheck: Note von 1 bis 6 (6 ist am besten). Fahrzeiten geschätzt.</p><p class="note">C braucht mindestens 3 Schlafzimmer: Farret Pirates 31 m², Les Sablons Confort 30 m², Sainte Cécile Florès 35 m². Sérignan Plage: günstigstes Cottage CHF 4&#x27;920, über Budget.</p><p class="note">Weitere Plätze direkt am Strand (Dunes et Soleil bis Nouvelle Floride): nur Einheiten mit Klimaanlage, ohne Kurtaxe und Ausfallentgelt. Abgelesen am 28.11.2026 bei vacanceselect.com (Link Preise). Beach Garden und Nouvelle Floride gehören zu Les Méditerranées. C jeweils mit 3 Schlafzimmern. Lage der 3 Einheiten nebeneinander bei Anfrage verlangen. Kinderclub und Abendprogramm vorhanden, Minidisco nicht bestätigt.</p></details>
   </div>
-</section>
-
-<section class="sec alt" id="plan-b">
-  <div class="wrap">
-    <div class="sec-h"><span class="eyebrow">Plan B</span><h2>Ligurien</h2>
-      <p class="kurz">Kürzeste Fahrt, 5,5 bis 7 Stunden. Nur das Villaggio dei Fiori liegt direkt am Meer, mit Kiesstrand. Für Familie C haben nur Fiori und Giuele 3 Zimmer.</p></div>
-    <div class="ovs">
-      <article class="ov" data-a="3810" data-b="3810" data-c="4030">
-  <div class="ov-top">
-    <div><h3><a href="#fiori">Villaggio dei Fiori</a></h3><p class="sub">Sanremo, 4 Sterne</p></div>
-    <div class="price"><b><span class="pv">3'810</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:90.7%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 390</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Kiesbucht</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>6,5 bis 7 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>1,6 / 6 (6 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Nur noch 2 + 2 Einheiten</dd></div>
-  </dl>
-  <a class="more" href="#fiori">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="2570" data-b="2570" data-c="3360">
-  <div class="ov-top">
-    <div><h3><a href="#giuele">Villaggio di Giuele</a></h3><p class="sub">Finale Ligure, 3 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'570</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:61.2%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'630</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>1,5 km, Shuttle</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>ca. 6 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>4,0 / 6 (11 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Frei, Anzahl unbekannt</dd></div>
-  </dl>
-  <a class="more" href="#giuele">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="2340" data-b="2670" data-c="2840" data-c2="1">
-  <div class="ov-top">
-    <div><h3><a href="#baciccia">Camping Baciccia</a></h3><p class="sub">Ceriale, 3 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'340</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:55.7%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'860</span><span class="bud">Budget 4'200</span></div>
-  <p class="flag" data-only="C" hidden><span class="pill warn">Für C nur 2 Zimmer</span></p>
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>500 m, Shuttle</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>5,5 bis 6 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>Noch keine Bewertungen</dd></div>
-    <div><dt>Verfügbar</dt><dd>7 Einheiten frei, C nur 2 Zi</dd></div>
-  </dl>
-  <a class="more" href="#baciccia">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="2450" data-b="2450" data-c="2310" data-c2="1">
-  <div class="ov-top">
-    <div><h3><a href="#bellavista">Camping Bella Vista</a></h3><p class="sub">Albenga, 3 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'450</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:58.3%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'750</span><span class="bud">Budget 4'200</span></div>
-  <p class="flag" data-only="C" hidden><span class="pill warn">Für C nur 2 Zimmer</span></p>
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>1,5 km</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>5,5 bis 6 h</dd></div>
-    <div><dt>HolidayCheck</dt><dd>Noch keine Bewertungen</dd></div>
-    <div><dt>Verfügbar</dt><dd>Für C nur 1 Hütte, 2 Zi</dd></div>
-  </dl>
-  <a class="more" href="#bellavista">Details und Bilder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article>
-    </div>
-    <p class="note">Preis in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), ohne Kurtaxe und Extras. Preise am 28.11.2026 bei Camping Direct abgelesen. HolidayCheck: Note von 1 bis 6 (6 ist am besten). Fahrzeiten geschätzt. In Ligurien gibt es keinen 5-Sterne-Platz, direkten Strandzugang nur beim Villaggio dei Fiori (Kies). C mit 3 Zimmern: Fiori und Giuele. Baciccia und Bella Vista haben für 5 Personen nur 2-Zimmer-Einheiten. Pian dei Boschi (Pietra Ligure): für diese Daten nichts frei. Frühere Termine ab 03.07. sind für Ligurien noch nicht geprüft.</p>
-
+  <div class="pextra" data-plan="b" hidden>
     <details class="excl card-in"><summary>Geprüft, ausgeschieden <span class="cnt">7</span></summary><ul class="units"><li class="unit"><div class="u-main"><b>Camping Park Mara</b><small>Borgio Verezzi, 2 Sterne</small></div><div class="u-side why">Strand 400 m, steiler Hang</div></li><li class="unit"><div class="u-main"><b>Camping dei Fiori</b><small>Pietra Ligure, 2 Sterne</small></div><div class="u-side why">Strand 600 m, Shuttle, Klima nur auf Anfrage mit Aufpreis</div></li><li class="unit"><div class="u-main"><b>Camping Rosa</b><small>San Bartolomeo al Mare, 2 Sterne</small></div><div class="u-side why">Strand 300 m</div></li><li class="unit"><div class="u-main"><b>Camping Edy</b><small>Diano Marina, 2 Sterne</small></div><div class="u-side why">Strand 800 bis 900 m, Shuttle</div></li><li class="unit"><div class="u-main"><b>Villaggio C&#x27;era una Volta</b><small>Villanova d&#x27;Albenga, 3 Sterne</small></div><div class="u-side why">Strand weit entfernt, Shuttle im Sommer</div></li><li class="unit"><div class="u-main"><b>Tigullio Camping Resort</b><small>Sestri Levante, 4 Sterne</small></div><div class="u-side why">Meer 900 m, für 24.07. bis 07.08. nichts frei</div></li><li class="unit"><div class="u-main"><b>Smeraldo, La Sfinge, Mare e Monti</b><small>Moneglia, Deiva Marina, Sestri Levante, 2 Sterne</small></div><div class="u-side why">zu niedrige Kategorie</div></li></ul><p class="note">Alle innerhalb von 8 h ab Bern. Vorgabe: mind. 4 Sterne und direkt am Strand. Ausser dem Villaggio dei Fiori (Sanremo) erreicht in Ligurien keiner beides. Stand 28.11.2026, nur 24.07. bis 07.08.2027 geprüft.</p></details>
-
-    <h3 class="sub-h">Die Plätze im Detail</h3>
-    <div class="camps">
-      <article class="camp" id="fiori" data-gallery>
-  <header class="camp-h"><div><h3>Villaggio dei Fiori</h3><p class="sub">Sanremo, 4 Sterne</p></div><span class="tag-plan">Plan B</span></header>
-  
-  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Villaggio dei Fiori"><figure style="--w:340px" data-fam="AB"><button class="zoom" type="button" aria-label="Mobilheim Family gross anzeigen"><img src="img/11.jpg" width="675" height="573" alt="Mobilheim Family" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>Mobilheim Family</b><br>6 Pers., 3 Zi, Klimaanlage</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
-  
-  
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne (Sunêlia), Sanremo, Pool, Spa</dd></div><div class="r"><dt>Strand</dt><dd>Am Meer, <b>Kiesbucht, kein Sand</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation, Abendveranstaltungen</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Läden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd><b>Nur noch 2 + 2 Einheiten</b> für 24.07. bis 07.08.</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>1,6 / 6</b>, nur 6 Bewertungen, 17 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-san-remo/5fb06948-8d03-3593-8580-6c184a73c5d4" target="_blank" rel="noopener noreferrer">Ort San Remo Ø 4,2 / 6</a></dd></div></dl>
-  <div class="card-in"><h4>Zuteilung</h4><ul class="units"><li class="unit" data-fam="AB"><div class="u-main"><b><span class="badge sm a">A</span><span class="badge sm b">B</span> Mobilheim Family</b><small>für A und B</small></div><div class="u-side"><b>3'810</b><span class="pill warn">nur noch 2</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Family Prestige, 2 Bäder</b><small>für C</small></div><div class="u-side"><b>4'030</b><span class="pill warn">nur noch 2</span></div></li></ul></div>
-  
-  <p class="note">Puffer zum Budget: 390 (A), 390 (B), 170 (C). Kleinere Typen (Gold, 5 Pers.) sind für diese Daten nicht mehr frei.</p>
-  <div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/imperia/campingplatz-sanremo/villaggio-dei-fiori" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/villaggio-dei-fiori-san-remo/7eff50f5-9e87-3a29-b3ac-0adf5b960803" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="giuele" data-gallery>
-  <header class="camp-h"><div><h3>Villaggio di Giuele</h3><p class="sub">Finale Ligure, 3 Sterne</p></div><span class="tag-plan">Plan B</span></header>
-  
-  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Villaggio di Giuele"><figure style="--w:300px" data-fam="AB"><button class="zoom" type="button" aria-label="2-Zimmer-Bungalow gross anzeigen"><img src="img/12.jpg" width="410" height="274" alt="2-Zimmer-Bungalow" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>2-Zi-Bungalow</b><br>2/4 Pers., Klima<br>CHF 2&#x27;570 je Familie</figcaption></figure><figure style="--w:300px" data-fam="C"><button class="zoom" type="button" aria-label="3-Zimmer-Luxus-Bungalow gross anzeigen"><img src="img/13.jpg" width="410" height="274" alt="3-Zimmer-Luxus-Bungalow" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>3-Zi-Luxus-Bungalow</b><br>4/6 Pers., Klima<br>CHF 3&#x27;360</figcaption></figure><figure style="--w:340px"><button class="zoom" type="button" aria-label="Pool des Feriendorfs gross anzeigen"><img src="img/14.jpg" width="562" height="376" alt="Pool des Feriendorfs" loading="lazy" decoding="async"></button><figcaption> <b>Pool</b><br>des Feriendorfs</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
-  
-  
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.05/10 (680 Bewertungen), Pool und Kinderbecken</dd></div><div class="r"><dt>Strand</dt><dd>Meer ca. 1,5 km, Gratis-Shuttle zum Strand. <b>Kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Mini-Club, Animation im Sommer, Abendshows</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Supermarkt. Frühstück laut Gästebericht, Halbpension offen</dd></div><div class="r"><dt>Frei</dt><dd>9 Typen angezeigt, Anzahl pro Typ unbekannt</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>4,0 / 6</b>, 11 Bewertungen, 97 % empfehlen<br><a href="https://www.holidaycheck.de/dh/hotels-finale-ligure/4bd67220-73aa-309b-9027-e5306013e6e8" target="_blank" rel="noopener noreferrer">Ort Finale Ligure Ø 4,4 / 6</a></dd></div></dl>
-  <div class="card-in"><h4>Weitere Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Ferienwohnung B</b><small>1 Zi, 4 Pers.</small></div><div class="u-side"><b>2'130</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung C Superior</b><small>1 Zi, 4 Pers.</small></div><div class="u-side"><b>2'560</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung D Superior, Klima</b><small>1 Zi, 4 Schlafplätze, 6 Pers.</small></div><div class="u-side"><b>2'840</b></div></li></ul></div>
-  
-  <p class="note">Preise mit Angebot (minus 26 %), Stand 28.11.2026. Flächen nicht angegeben.</p>
-  <div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-finale-ligure/il-villaggio-di-giuele-eurocamping-calvisio" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.eurocampings.co.uk/italien/liguria/savona/finale-ligure/camping-il-villaggio-di-giuele-104676/" target="_blank" rel="noopener noreferrer">Eurocampings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/il-villagio-di-giuele-residenza/40d32e49-4a2a-30ab-8557-f1f3c47ec2e8" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="baciccia" data-gallery>
-  <header class="camp-h"><div><h3>Camping Baciccia</h3><p class="sub">Ceriale, 3 Sterne</p></div><span class="tag-plan">Plan B</span></header>
-  
-  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Camping Baciccia"><figure style="--w:300px" data-fam="A"><button class="zoom" type="button" aria-label="Mobilheim Family gross anzeigen"><img src="img/15.jpg" width="675" height="573" alt="Mobilheim Family" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span> <b>Mobilheim Family</b><br>35 m²<br>CHF 2&#x27;340</figcaption></figure><figure style="--w:300px" data-fam="B"><button class="zoom" type="button" aria-label="Mobilheim Superior gross anzeigen"><img src="img/16.jpg" width="675" height="573" alt="Mobilheim Superior" loading="lazy" decoding="async"></button><figcaption><span class="badge sm b">B</span> <b>Mobilheim Superior</b><br>40 m²<br>CHF 2&#x27;670</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
-  
-  
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.85/10 (276 Bewertungen), Pool, Tennis</dd></div><div class="r"><dt>Strand</dt><dd>Meer 500 m, Shuttle zum Privatstrand. <b>Kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation und Abendunterhaltung im Sommer</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd><b>7 Einheiten</b> für 24.07. bis 07.08. (gesucht: 2 Erw. + 3 Kinder)</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Noch keine</b> Bewertungen<br><a href="https://www.holidaycheck.de/dh/hotels-ceriale/a1398e58-3c4b-33ad-b84d-3b469402e846" target="_blank" rel="noopener noreferrer">Ort Ceriale Ø 5,4 / 6</a></dd></div></dl>
-  <div class="card-in"><h4>Alle Einheiten</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Mobilheim Family</b><small>35 m², 2 Zi, 5 Pers.</small></div><div class="u-side"><b>2'340</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 4</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'410</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 3</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'600</b></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Mobilheim Superior</b><small>40 m², 2 Zi, 5 Pers.</small></div><div class="u-side"><b>2'670</b></div></li><li class="unit"><div class="u-main"><b>Ferienwohnung Typ 1 und 2</b><small>Fläche k.A., 1 Zi, 5 Pers.</small></div><div class="u-side"><b>2'800</b></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Bungalow-Chalet</b><small>Fläche k.A., 2 Zi, 6 Pers.</small></div><div class="u-side"><b>2'840</b></div></li></ul></div>
-  
-  <p class="note">Alle mit Klimaanlage. Preise für 5 Personen. Für C gibt es hier nur 2-Zimmer-Einheiten.</p>
-  <div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-ceriale-sv-/bungalow-camping-baciccia" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-bungalows-baciccia/5b08c323-078b-3129-89fa-337b8cddd218" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="bellavista" data-gallery>
-  <header class="camp-h"><div><h3>Camping Bella Vista</h3><p class="sub">Albenga, 3 Sterne</p></div><span class="tag-plan">Plan B</span></header>
-  
-  <div class="gal" role="group" aria-label="Unterkünfte und Bilder von Camping Bella Vista"><figure style="--w:300px" data-fam="AB"><button class="zoom" type="button" aria-label="Chalet Luxe gross anzeigen"><img src="img/17.jpg" width="365" height="274" alt="Chalet Luxe" loading="lazy" decoding="async"></button><figcaption><span class="badge sm a">A</span><span class="badge sm b">B</span> <b>Chalet Luxe</b><br>24 m², 2 Zi, Klima<br>CHF 2&#x27;450 je Familie</figcaption></figure><figure style="--w:300px" data-fam="C"><button class="zoom" type="button" aria-label="Hütte gross anzeigen"><img src="img/18.jpg" width="365" height="274" alt="Hütte" loading="lazy" decoding="async"></button><figcaption><span class="badge sm c">C</span> <b>Hütte</b><br>24 m², 2 Zi, 3/5 Pers., Klima<br>CHF 2&#x27;310</figcaption></figure><figure style="--w:340px"><button class="zoom" type="button" aria-label="Pool mit Blick auf die Berge gross anzeigen"><img src="img/19.jpg" width="500" height="376" alt="Pool mit Blick auf die Berge" loading="lazy" decoding="async"></button><figcaption> <b>Pool</b><br>mit Blick auf die Berge</figcaption></figure></div><p class="hint-sw">Bilder antippen zum Vergrössern, seitlich wischen für mehr.</p>
-  
-  
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>3 Sterne, 8.86/10 (331 Bewertungen), 2 Pools, Blumengarten</dd></div><div class="r"><dt>Strand</dt><dd>Meer ca. 1,5 km, <b>kein direkter Zugang</b></dd></div><div class="r"><dt>Kinder</dt><dd>Kinderanimation, Abendveranstaltungen, Spielplatz</dd></div><div class="r"><dt>Essen</dt><dd>Restaurant, Pizzeria, Bar, Laden. Frühstück oder Halbpension nicht gefunden</dd></div><div class="r"><dt>Frei</dt><dd>Für 5 Personen <b>nur 1 Hütte</b>. Für 4 Personen 5 Typen. Insgesamt nur 14 Mietunterkünfte</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>Noch keine</b> Bewertungen<br><a href="https://www.holidaycheck.de/dh/hotels-ceriale/a1398e58-3c4b-33ad-b84d-3b469402e846" target="_blank" rel="noopener noreferrer">Ort Ceriale Ø 5,4 / 6</a></dd></div></dl>
-  <div class="card-in"><h4>Weitere Einheiten</h4><ul class="units"><li class="unit"><div class="u-main"><b>Coco-Sweet</b><small>16 m², ohne WC und Klima, 3/4 Pers.</small></div><div class="u-side"><b>1'640</b></div></li><li class="unit"><div class="u-main"><b>Hütte</b><small>24 m², 2 Zi, Klima, 4 Pers. (max 5)</small></div><div class="u-side"><b>2'190</b></div></li><li class="unit"><div class="u-main"><b>Coco Sweet Luxe</b><small>17,5 m², Klima, 3/4 Pers.</small></div><div class="u-side"><b>2'450</b></div></li></ul></div>
-  
-  <p class="note">Preise für 4 Personen inklusive. Stand 28.11.2026. Für C gibt es hier nur 2-Zimmer-Einheiten.</p>
-  <div class="links"><a class="btn" href="https://www.campingdirect.com/de/reservierung-stellplatz-mobilheim/savone/campingplatz-albenga/camping-bella-vista" target="_blank" rel="noopener noreferrer">Platz-Seite und Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.eurocampings.co.uk/italien/liguria/savona/albenga/camping-bella-vista-104681/" target="_blank" rel="noopener noreferrer">Eurocampings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-bella-vista/00f964c8-96f9-4ba2-b8c1-be56f1ef18d9" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article>
-    </div>
+    <details class="excl card-in"><summary>Hinweise zu den Preisen</summary><p class="note">Preise in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), ohne Kurtaxe und Extras. Preise am 28.11.2026 bei Camping Direct abgelesen. HolidayCheck: Note von 1 bis 6 (6 ist am besten). Fahrzeiten geschätzt.</p><p class="note">In Ligurien gibt es keinen 5-Sterne-Platz, direkten Strandzugang nur beim Villaggio dei Fiori (Kies). C mit 3 Zimmern: Fiori und Giuele. Baciccia und Bella Vista haben für 5 Personen nur 2-Zimmer-Einheiten. Pian dei Boschi (Pietra Ligure): für diese Daten nichts frei. Frühere Termine ab 03.07. sind für Ligurien noch nicht geprüft.</p></details>
   </div>
-</section>
-
-<section class="sec" id="plan-c">
-  <div class="wrap">
-    <div class="sec-h"><span class="eyebrow">Plan C</span><h2>Adria</h2>
-      <p class="kurz">Sandstrand in kurzer Distanz, Fahrt ca. 7 bis 7,5 Stunden. Zu den fünf Plätzen im Detail gibt es Gästestimmen von HolidayCheck, aber keine Bilder.</p></div>
-    <div class="ovs">
-      <article class="ov" data-a="3460" data-b="3680" data-c="3880">
-  <div class="ov-top">
-    <div><h3><a href="#mediterraneo">Mediterraneo</a></h3><p class="sub">Cavallino-Treporti, 5 Sterne</p></div>
-    <div class="price"><b><span class="pv">3'460</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:82.4%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 740</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Sand, unter 25 m</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>ca. 7 h 10</dd></div>
-    <div><dt>HolidayCheck</dt><dd>5,0 / 6 (208 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Frei</dd></div>
-  </dl>
-  <a class="more" href="#mediterraneo">Details und Gästestimmen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="3070" data-b="3290" data-c="3600">
-  <div class="ov-top">
-    <div><h3><a href="#sanfrancesco">Villaggio San Francesco</a></h3><p class="sub">Caorle, 5 Sterne</p></div>
-    <div class="price"><b><span class="pv">3'070</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:73.1%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'130</span><span class="bud">Budget 4'200</span></div>
-  <p class="flag"><span class="pill warn">Strandabstand vor Buchung klären</span></p>
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Sand, ca. 400 m</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>ca. 7 h 10</dd></div>
-    <div><dt>HolidayCheck</dt><dd>3,2 / 6 (206 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Frei</dd></div>
-  </dl>
-  <a class="more" href="#sanfrancesco">Details und Gästestimmen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="3510" data-b="3520" data-c="3960">
-  <div class="ov-top">
-    <div><h3><a href="#residencevillage">Residence Village</a></h3><p class="sub">Cavallino-Treporti, 5 Sterne</p></div>
-    <div class="price"><b><span class="pv">3'510</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:83.6%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 690</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Sand, unter 25 m</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>ca. 7 h 10</dd></div>
-    <div><dt>HolidayCheck</dt><dd>3,8 / 6 (86 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Frei</dd></div>
-  </dl>
-  <a class="more" href="#residencevillage">Details und Gästestimmen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="3070" data-b="3070" data-c="3410">
-  <div class="ov-top">
-    <div><h3><a href="#villagecavallino">Camping Village Cavallino</a></h3><p class="sub">Cavallino-Treporti, 4 Sterne</p></div>
-    <div class="price"><b><span class="pv">3'070</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:73.1%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'130</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Sand, ca. 75 m</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>ca. 7 h 10</dd></div>
-    <div><dt>HolidayCheck</dt><dd>3,6 / 6 (153 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Frei</dd></div>
-  </dl>
-  <a class="more" href="#villagecavallino">Details und Gästestimmen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article>
-    </div>
-    <p class="note">Preis in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), nur Klima-Einheiten, ohne Kurtaxe und Ausfallentgelt. A und B: die zwei günstigsten 2-Zimmer-Typen, C: günstigstes 3-Zimmer-Haus. Stand 28.11.2026, vacanceselect.com. Strandabstand laut HolidayCheck, VacanceSelect nennt alle direkt am Meer: bei San Francesco vor Buchung klären. Miniclub bei allen vier, Minidisco bei VacanceSelect nicht aufgeführt. Fläche von C: Anfrage nötig.</p>
-
-    <h3 class="sub-h">Weitere Plätze</h3>
-    <div class="ovs">
-      <article class="ov" data-a="3070" data-b="3190" data-c="3210">
-  <div class="ov-top">
-    <div><h3><a href="#rimini">Club del Sole Rimini</a></h3><p class="sub">Viserba bei Rimini, 4 Sterne</p></div>
-    <div class="price"><b><span class="pv">3'070</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:73.1%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'130</span><span class="bud">Budget 4'200</span></div>
-  <p class="flag"><span class="pill warn">Nur 5 Einheiten frei, schnell anfragen</span></p>
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Sand, ca. 50 m</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>ca. 7 h 25</dd></div>
-    <div><dt>HolidayCheck</dt><dd>5,1 / 6 (96 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Nur 5 Einheiten frei</dd></div>
-  </dl>
-  <a class="more" href="#rimini">Details und Gästestimmen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-</article><article class="ov" data-a="2460" data-b="2590" data-c="2950">
-  <div class="ov-top">
-    <div><h3><a href="https://www.clubdelsole.com/en/destinations/emilia-romagna-romagna-coast-and-bologna/marina-family-village" target="_blank" rel="noopener noreferrer">Club del Sole Marina</a></h3><p class="sub">Punta Marina bei Ravenna, 4 Sterne</p></div>
-    <div class="price"><b><span class="pv">2'460</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:58.6%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 1'740</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Sand, ca. 150 m</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>ca. 7 h, geschätzt</dd></div>
-    <div><dt>HolidayCheck</dt><dd>4,8 / 6 (157 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Frei</dd></div>
-  </dl>
-  <div class="links tight"><a class="btn" href="https://www.clubdelsole.com/en/destinations/emilia-romagna-romagna-coast-and-bologna/marina-family-village" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/club-del-sole-marina-family-resort?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/club-del-sole-marina-family-resort/17f3890b-1b37-3dec-a8a4-be6ca06e4c46" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="ov" data-a="1970" data-b="2040" data-c="2480">
-  <div class="ov-top">
-    <div><h3><a href="https://www.clubdelsole.com/en/destinations/emilia-romagna-romagna-coast-and-bologna/vigna-sul-mar-family-camping-village" target="_blank" rel="noopener noreferrer">Club del Sole Vigna sul Mar</a></h3><p class="sub">Lido di Pomposa, 4 Sterne</p></div>
-    <div class="price"><b><span class="pv">1'970</span></b><small>CHF, 14 Nächte</small></div>
-  </div>
-  <div class="bar" aria-hidden="true"><i style="width:46.9%"></i></div>
-  <div class="bar-l"><span class="pill good puf">Puffer 2'230</span><span class="bud">Budget 4'200</span></div>
-  
-  <dl class="meta">
-    <div><dt>Strand</dt><dd>Sand, unter 25 m</dd></div>
-    <div><dt>Fahrt ab Bern</dt><dd>ca. 7 h, geschätzt</dd></div>
-    <div><dt>HolidayCheck</dt><dd>4,2 / 6 (209 Bewertungen)</dd></div>
-    <div><dt>Verfügbar</dt><dd>Frei</dd></div>
-  </dl>
-  <div class="links tight"><a class="btn" href="https://www.clubdelsole.com/en/destinations/emilia-romagna-romagna-coast-and-bologna/vigna-sul-mar-family-camping-village" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/club-del-sole-vigna-sul-mar-family-collection?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/vigna-sul-mar-camping-village/76082b9f-502a-3d4e-9510-15c7d1a0296b" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article>
-    </div>
-    <p class="note">Preis in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), nur Einheiten mit Klimaanlage, ohne Kurtaxe und Ausfallentgelt. Minidisco bei VacanceSelect für alle drei aufgeführt. Rimini: A, B und C bekämen je ein 3-Zimmer-Haus, es sind aber nur 5 Einheiten frei. Fahrzeit Rimini nach ADAC, Marina und Vigna geschätzt (Ravenna 606 km). Strandabstand laut HolidayCheck. Gäste von Marina und Vigna nennen dort Mängel bei Sauberkeit und Zustand der Unterkünfte.</p>
-
+  <div class="pextra" data-plan="c" hidden>
     <details class="excl card-in"><summary>Geprüft, ausgeschieden <span class="cnt">9</span></summary><ul class="units"><li class="unit"><div class="u-main"><b>Union Lido Mare, Marina di Venezia</b><small>Cavallino-Treporti</small></div><div class="u-side why">ab CHF 4&#x27;510 bzw. 4&#x27;520, über Budget</div></li><li class="unit"><div class="u-main"><b>Pra delle Torri</b><small>Caorle</small></div><div class="u-side why">C ab CHF 4&#x27;720, über Budget</div></li><li class="unit"><div class="u-main"><b>Sant&#x27;Angelo Village</b><small>Cavallino-Treporti</small></div><div class="u-side why">3 Zimmer erst ab CHF 5&#x27;040</div></li><li class="unit"><div class="u-main"><b>Ca Pasquali, HU Eraclea Mare</b></div><div class="u-side why">nur 2 Einheiten frei bzw. über Budget</div></li><li class="unit"><div class="u-main"><b>Waikiki, Malibu, Capalonga, Europa</b></div><div class="u-side why">Einheiten fehlen oder Preis zu hoch</div></li><li class="unit"><div class="u-main"><b>Mare e Pineta</b><small>Lido di Spina, 4 Sterne</small></div><div class="u-side why">Strand rund 500 m entfernt</div></li><li class="unit"><div class="u-main"><b>Portofelice, Adriano, Tahiti, Spina, Delta Open Air</b></div><div class="u-side why">Strand 200 bis 900 m entfernt</div></li><li class="unit"><div class="u-main"><b>Cesenatico, Ca&#x27;Savio, Laguna, Rosapineta, Spiaggia e Mare</b></div><div class="u-side why">nur 3 Sterne</div></li><li class="unit"><div class="u-main"><b>Grado, Lignano, Marina Julia</b></div><div class="u-side why">Fahrzeit nicht geprüft, geschätzt 8 h oder mehr</div></li></ul><p class="note">Stand 28.11.2026, 43 Plätze der Adria-Liste mit 3-Schlafzimmer-Einheiten durchgesehen, Daten 24.07. bis 07.08.2027. Kroatien liegt ausserhalb von 8 h.</p></details>
-
-    <h3 class="sub-h">Die Plätze im Detail</h3>
-    <div class="camps">
-      <article class="camp" id="mediterraneo" data-gallery>
-  <header class="camp-h"><div><h3>Mediterraneo</h3><p class="sub">Cavallino-Treporti, 5 Sterne</p></div><span class="tag-plan">Plan C</span></header>
-  
-  
-  
-  <div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Lux</b><small>2 Zi, 6 Pers.</small></div><div class="u-side"><b>3'460</b><span class="pill good">Puffer 740</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Premium Lounge</b><small>2 Zi, 5 Pers.</small></div><div class="u-side"><b>3'680</b><span class="pill good">Puffer 520</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Premium Relax</b><small>3 Zi, 7 Pers.</small></div><div class="u-side"><b>3'880</b><span class="pill good">Puffer 320</span></div></li></ul></div>
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, VacanceSelect 9.1/10</dd></div><div class="r"><dt>Strand</dt><dd>Sandstrand, unter 25 m, laut Beschreibung bewacht</dd></div><div class="r"><dt>Wasser</dt><dd>Beheizte Pools, Infinity-Pool, Aquapark mit 7 Rutschen, Whirlpool</dd></div><div class="r"><dt>Kinder</dt><dd>Miniclub, Kinderclub, Junior Club. Kinderdisco laut HolidayCheck, bei VacanceSelect nicht aufgeführt</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h 10 bis Punta Sabbioni</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,0 / 6</b>, 208 Bewertungen, 80 % empfehlen</dd></div></dl>
-  
-  <div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> gepflegte Anlage, Strand und Poolbereich gelobt, neue Wohneinheiten, angenehme Atmosphäre.</p><p><b>Negativ:</b> viele ältere Einheiten brauchen Renovierung, Sanitäranlagen teils unsauber, wenig Platz zwischen den Stellplätzen, Preis-Leistung für einige nicht mehr stimmig.</p></div>
-  <p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage.</p>
-  <div class="links"><a class="btn" href="https://www.campingmediterraneo.it" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/mediterraneo-camping-village?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-village-mediterraneo/510f7b6a-9649-36f2-9932-847ddb33d35f" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="sanfrancesco" data-gallery>
-  <header class="camp-h"><div><h3>Villaggio San Francesco</h3><p class="sub">Caorle, 5 Sterne</p></div><span class="tag-plan">Plan C</span></header>
-  
-  
-  
-  <div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Lux</b><small>2 Zi, 6 Pers.</small></div><div class="u-side"><b>3'070</b><span class="pill good">Puffer 1&#x27;130</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Comfort</b><small>2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'290</b><span class="pill good">Puffer 910</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Premium I</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'600</b><span class="pill good">Puffer 600</span></div></li></ul></div>
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, VacanceSelect 8.6/10, sehr grosse Anlage</dd></div><div class="r"><dt>Strand</dt><dd>Heller Sandstrand. <b>VacanceSelect: direkt am Meer, HolidayCheck: rund 400 m (7 Min.).</b> Vor Buchung klären</dd></div><div class="r"><dt>Wasser</dt><dd>Beheizter Aussenpool, Rutsche, Aquapark laut Angaben</dd></div><div class="r"><dt>Kinder</dt><dd>Miniclub, Kinderclub, Spielplatz. Minidisco nicht aufgeführt</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h 10 (7 h 8 min) bis Caorle</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>3,2 / 6</b>, 206 Bewertungen</dd></div></dl>
-  
-  <div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> Sandstrand gelobt, Stammgäste kommen seit Jahren, mit Frühbucherpreis für einzelne Gäste noch akzeptabel.</p><p><b>Negativ:</b> hohe Zusatzkosten (Liegen, Schirme, Upgrades), Preise gestiegen, Ferienhäuser veraltet und eng, Strand voll, Check-in erst ab 17 Uhr, Unmut seit dem Eigentümerwechsel.</p></div>
-  <p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage. Comfort mit 3 Zimmern: laut Online-Beschreibung 29 m².</p>
-  <div class="links"><a class="btn" href="https://www.villaggiosanfrancesco.com/en" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/villaggio-san-francesco?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-san-francesco-villaggio/1a704ada-34ca-3259-94b7-fa8241c358d2" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="residencevillage" data-gallery>
-  <header class="camp-h"><div><h3>Residence Village</h3><p class="sub">Cavallino-Treporti, 5 Sterne</p></div><span class="tag-plan">Plan C</span></header>
-  
-  
-  
-  <div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Comfort</b><small>2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'510</b><span class="pill good">Puffer 690</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Maxi Caravan Pretty XL</b><small>2 Zi, 5 Pers.</small></div><div class="u-side"><b>3'520</b><span class="pill good">Puffer 680</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Maxi Caravan Easy 3R</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'960</b><span class="pill warn">Puffer 240</span></div></li></ul></div>
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>5 Sterne, VacanceSelect 8.5/10, unter 300 Einheiten</dd></div><div class="r"><dt>Strand</dt><dd>Hoteleigener Sandstrand, unter 25 m, Liegen und Schirme kostenpflichtig</dd></div><div class="r"><dt>Wasser</dt><dd>Aussenpool, Whirlpool, Aquapark mit 6 Rutschen</dd></div><div class="r"><dt>Kinder</dt><dd>Miniclub, Kinderclub, Spielplatz. Minidisco nur in der Platzbeschreibung</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h 10 bis Cavallino</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>3,8 / 6</b>, 86 Bewertungen, 53 % empfehlen</dd></div></dl>
-  
-  <div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> saubere, gepflegte Anlage, Restaurant mehrfach gelobt, Lage direkt am Meer, vielseitiger Pool- und Spielbereich für Kinder.</p><p><b>Negativ:</b> Liegen am Pool extra und oft belegt, Poolsperre über Mittag (laut Gästen 13 bis 15 Uhr), mehrere Stunden Wartezeit bei der Schlüsselübergabe, wirkt für manche eher wie 3 als wie 5 Sterne.</p></div>
-  <p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage. C ist ein Maxi Caravan: Grösse vorher klären.</p>
-  <div class="links"><a class="btn" href="https://www.residencevillage.com" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/residence-village?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/residence-village/96a54325-606d-3a35-8a80-2e9a324faec4" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="villagecavallino" data-gallery>
-  <header class="camp-h"><div><h3>Camping Village Cavallino</h3><p class="sub">Cavallino-Treporti, 4 Sterne</p></div><span class="tag-plan">Plan C</span></header>
-  
-  
-  
-  <div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Comfort</b><small>2 Zi, 4 Pers.</small></div><div class="u-side"><b>3'070</b><span class="pill good">Puffer 1&#x27;130</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Lux</b><small>2 Zi, 6 Pers.</small></div><div class="u-side"><b>3'070</b><span class="pill good">Puffer 1&#x27;130</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Comfort</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'410</b><span class="pill good">Puffer 790</span></div></li></ul></div>
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne, VacanceSelect 8.3/10, unter 300 Einheiten</dd></div><div class="r"><dt>Strand</dt><dd>Hoteleigener Sandstrand, ca. 75 m (5 Min.). Sonnenschirme laut Gästen verboten</dd></div><div class="r"><dt>Wasser</dt><dd>Innen- und Aussenpool, Aquapark mit 4 Rutschen, Kinder- und Babybecken</dd></div><div class="r"><dt>Kinder</dt><dd>Miniclub, Kinderclub, Kinderdisco laut HolidayCheck, bei VacanceSelect nicht aufgeführt</dd></div><div class="r"><dt>Fahrt</dt><dd>ca. 7 h 10 bis Cavallino</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>3,6 / 6</b>, 153 Bewertungen, 45 % empfehlen</dd></div></dl>
-  
-  <div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> Restaurant und Sauberkeit des Platzes gelobt, freundliches Personal und Animationsteam, übersichtlicher Platz.</p><p><b>Negativ:</b> Animation teils sehr laut bis spät, wenig Schatten am Pool, viele Zusatzkosten, an Mobilheimen Mängel gemeldet (Ameisen, Reinigung, Rohrbruch).</p></div>
-  <p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage.</p>
-  <div class="links"><a class="btn" href="https://www.campingcavallino.com" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/village-cavallino?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/camping-village-cavallino/026dd710-9e95-3654-8e42-06b2a758e9bd" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article><article class="camp" id="rimini" data-gallery>
-  <header class="camp-h"><div><h3>Club del Sole Rimini</h3><p class="sub">Viserba bei Rimini, 4 Sterne</p></div><span class="tag-plan">Plan C</span></header>
-  
-  
-  
-  <div class="card-in"><h4>Einheiten und Preise</h4><ul class="units"><li class="unit" data-fam="A"><div class="u-main"><b><span class="badge sm a">A</span> Premium Lounge Compact</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'070</b><span class="pill good">Puffer 1&#x27;130</span></div></li><li class="unit" data-fam="B"><div class="u-main"><b><span class="badge sm b">B</span> Premium, 2 Bäder</b><small>3 Zi, 6 Pers.</small></div><div class="u-side"><b>3'190</b><span class="pill good">Puffer 1&#x27;010</span></div></li><li class="unit" data-fam="C"><div class="u-main"><b><span class="badge sm c">C</span> Premium Lounge 3 bed</b><small>3 Zi, 7 Pers.</small></div><div class="u-side"><b>3'210</b><span class="pill good">Puffer 990</span></div></li></ul></div>
-  <dl class="kv"><div class="r"><dt>Platz</dt><dd>4 Sterne, VacanceSelect 8.6/10, unter 500 Einheiten, meist Mobilhomes</dd></div><div class="r"><dt>Strand</dt><dd>Hoteleigener Sandstrand, ca. 50 m, Strasse dazwischen. Liegen und Schirme kostenpflichtig</dd></div><div class="r"><dt>Wasser</dt><dd>Aussenpool, Whirlpool, kein Aquapark</dd></div><div class="r"><dt>Kinder</dt><dd>Kinderclub, Spielplatz, Minidisco. Animation nur auf Italienisch</dd></div><div class="r"><dt>Fahrt</dt><dd>7 h 23 min (ADAC)</dd></div><div class="r"><dt>Frei</dt><dd><b>Nur 5 Einheiten</b> für 24.07. bis 07.08.</dd></div><div class="r"><dt>Bewertung</dt><dd>HolidayCheck <b>5,1 / 6</b>, 96 Bewertungen, 95 % empfehlen</dd></div></dl>
-  
-  <div class="card-in reviews"><h4>Gäste auf HolidayCheck</h4><p><b>Positiv:</b> sauber und gepflegt, viel Abstand zwischen den Häusern, geräumige Mobilhomes, freundliches Personal, Beach Club und Pool gelobt.</p><p><b>Negativ:</b> Animation nur auf Italienisch, nicht auf deutsche Gäste ausgerichtet, Frühstück wenig abwechslungsreich, Matratzen teils nicht sauber. Teilnoten Zimmer 2,4 und Service 2,7.</p></div>
-  <p class="note">14 Nächte 24.07. bis 07.08.2027, ohne Kurtaxe und Ausfallentgelt, alle mit Klimaanlage. Preise am 28.11.2026 bei VacanceSelect abgelesen. Fläche nennt die Italien-Liste nicht: bei Anfrage klären, C braucht rund 30 m². Lage der 3 Einheiten nebeneinander nur auf Anfrage. Nur 5 Einheiten insgesamt frei: schnell anfragen.</p>
-  <div class="links"><a class="btn" href="https://www.clubdelsole.com/en/destinations/emilia-romagna-romagna-coast-and-bologna/rimini-family-village" target="_blank" rel="noopener noreferrer">Platz-Seite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.vacanceselect.com/de/camping/italien/adria/club-del-sole-rimini-family-resort?date=2027-07-24&amp;duration=14&amp;adults=2&amp;children=3" target="_blank" rel="noopener noreferrer">Preise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn alt" href="https://www.holidaycheck.de/hi/club-del-sole-rimini-family-resort/c7e86470-5a96-4079-8943-236b1768b367" target="_blank" rel="noopener noreferrer">HolidayCheck<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article>
-    </div>
+    <details class="excl card-in"><summary>Hinweise zu den Preisen</summary><p class="note">Preise in CHF pro Familie für 14 Nächte (24.07. bis 07.08.2027), nur Klima-Einheiten, ohne Kurtaxe und Ausfallentgelt. A und B: die zwei günstigsten 2-Zimmer-Typen, C: günstigstes 3-Zimmer-Haus. Stand 28.11.2026, vacanceselect.com. HolidayCheck: Note von 1 bis 6 (6 ist am besten).</p><p class="note">Strandabstand laut HolidayCheck, VacanceSelect nennt alle direkt am Meer: bei San Francesco vor Buchung klären. Miniclub bei allen vier, Minidisco bei VacanceSelect nicht aufgeführt. Fläche von C: Anfrage nötig.</p><p class="note">Rimini: A, B und C bekämen je ein 3-Zimmer-Haus, es sind aber nur 5 Einheiten frei. Minidisco bei VacanceSelect für Rimini, Marina und Vigna aufgeführt. Fahrzeit Rimini nach ADAC, Marina und Vigna geschätzt (Ravenna 606 km). Gäste von Marina und Vigna nennen dort Mängel bei Sauberkeit und Zustand der Unterkünfte.</p></details>
   </div>
-</section>
 </main>
 
 <footer class="foot">
@@ -821,6 +595,8 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
     <a class="totop" href="#top">Nach oben</a>
   </div>
 </footer>
+
+<a class="fab" id="fab" href="#tabs" hidden>↑ Pläne</a>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Bildansicht">
   <button class="lb-x" type="button" aria-label="Schliessen">&times;</button>
@@ -832,43 +608,72 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
 <script>
 (function(){
   var BUDGET = 4200;
-  var FAMS = {
-    A: 'Familie A',
-    B: 'Familie B',
-    C: 'Familie C'
-  };
-  var fam = 'A', dIdx = 3;
+  var FAMS = { A: 'Familie A', B: 'Familie B', C: 'Familie C' };
+  var fam = 'A', tab = 'all', sortBy = 'price', fBeach = false, fFive = false, dIdx = 3;
   try { var s = localStorage.getItem('sf27-fam'); if (s && FAMS[s]) fam = s; } catch (e) {}
 
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'"); }
   var $ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+  var list = document.getElementById('list');
+  var rows = $('.row');
 
-  function setBudget(card, price) {
-    var bar = card.querySelector('.bar i'), puf = card.querySelector('.puf');
-    var left = BUDGET - price;
-    bar.style.width = Math.min(100, price / BUDGET * 100).toFixed(1) + '%';
-    bar.classList.toggle('over', left < 0);
+  function setPuf(row, price) {
+    var left = BUDGET - price, puf = row.querySelector('.puf');
     puf.className = 'pill puf ' + (left < 0 ? 'bad' : (left < 300 ? 'warn' : 'good'));
     puf.textContent = left < 0 ? 'Über Budget ' + fmt(-left) : 'Puffer ' + fmt(left);
   }
+  function dim(r) { return fam === 'C' && r.dataset.c2 === '1'; }
 
   function render() {
     var k = fam.toLowerCase();
     $('[data-fam-btn]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.famBtn === fam ? 'true' : 'false'); });
-    document.getElementById('famlabel').textContent = 'Preise für ' + FAMS[fam] + ' in CHF, 14 Nächte';
-    $('.plan').forEach(function (pl) {
-      var sec = document.getElementById(pl.dataset.plan);
-      var vals = $('.ov', sec).filter(function (c) { return !(fam === 'C' && c.dataset.c2); }).map(function (c) { return +c.dataset[k]; });
-      pl.querySelector('.ps-min').textContent = fmt(Math.min.apply(null, vals));
-      pl.querySelector('.ps-max').textContent = fmt(Math.max.apply(null, vals));
-      pl.querySelector('.ps-fam').textContent = FAMS[fam];
+    $('button[data-tab]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === tab ? 'true' : 'false'); });
+    $('[data-sort]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sort === sortBy ? 'true' : 'false'); });
+    $('[data-filter="beach"]').forEach(function (b) { b.setAttribute('aria-pressed', fBeach ? 'true' : 'false'); });
+    $('[data-filter="five"]').forEach(function (b) { b.setAttribute('aria-pressed', fFive ? 'true' : 'false'); });
+
+    rows.forEach(function (r) {
+      var p = +r.dataset[k];
+      r.querySelector('.pv').textContent = fmt(p);
+      setPuf(r, p);
+      r.classList.toggle('dim', dim(r));
     });
+
+    var sorted = rows.slice().sort(function (x, y) {
+      var dx = dim(x) ? 1 : 0, dy = dim(y) ? 1 : 0;
+      if (dx !== dy) return dx - dy;
+      if (sortBy === 'hc') {
+        var hx = x.dataset.hc === '' ? -1 : +x.dataset.hc, hy = y.dataset.hc === '' ? -1 : +y.dataset.hc;
+        if (hx !== hy) return hy - hx;
+      }
+      var px = +x.dataset[k], py = +y.dataset[k];
+      if (px !== py) return px - py;
+      return +x.dataset.i - +y.dataset.i;
+    });
+    sorted.forEach(function (r) { list.appendChild(r); });
+
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = (tab === 'all' || r.dataset.plan === tab) && (!fBeach || +r.dataset.beach <= 150) && (!fFive || +r.dataset.stars >= 5);
+      r.hidden = !ok;
+      if (ok) shown++;
+    });
+    var total = rows.filter(function (r) { return tab === 'all' || r.dataset.plan === tab; }).length;
+    document.getElementById('count').textContent = shown === total ? total + ' Plätze' : shown + ' von ' + total + ' Plätzen';
+    document.getElementById('empty').hidden = shown !== 0;
+
+    $('.tabinfo').forEach(function (el) {
+      el.hidden = el.dataset.tab !== tab;
+      if (el.dataset.tab === 'all') return;
+      var vals = rows.filter(function (r) { return r.dataset.plan === el.dataset.tab && !dim(r); }).map(function (r) { return +r.dataset[k]; });
+      el.querySelector('.rmin').textContent = fmt(Math.min.apply(null, vals));
+      el.querySelector('.rmax').textContent = fmt(Math.max.apply(null, vals));
+    });
+    $('.pextra').forEach(function (el) { el.hidden = el.dataset.plan !== tab; });
+    $('.rfam').forEach(function (el) { el.textContent = FAMS[fam]; });
+    document.getElementById('cnote').hidden = fam !== 'C';
     $('[data-only]').forEach(function (el) { el.hidden = el.dataset.only !== fam; });
-    $('.ov').forEach(function (card) {
-      var p = +card.dataset[k];
-      card.querySelector('.pv').textContent = fmt(p);
-      setBudget(card, p);
-    });
+
     $('.drow').forEach(function (row) {
       var arr = row.dataset[k].split(',').map(Number);
       var p = arr[dIdx], base = arr[3];
@@ -879,9 +684,12 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
       else { pill.textContent = 'anderer Typ'; pill.className = 'pill mute dsave'; }
     });
     $('[data-d]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.d === dIdx ? 'true' : 'false'); });
-    $('[data-fam]').forEach(function (el) {
-      el.classList.toggle('sel', el.dataset.fam.indexOf(fam) > -1);
-    });
+    $('[data-fam]').forEach(function (el) { el.classList.toggle('sel', el.dataset.fam.indexOf(fam) > -1); });
+  }
+
+  function toTabs() {
+    var t = document.getElementById('tabs');
+    if (t.getBoundingClientRect().top < 70) t.scrollIntoView({ block: 'start' });
   }
 
   $('[data-fam-btn]').forEach(function (b) {
@@ -891,14 +699,53 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
       render();
     });
   });
-  $('[data-d]').forEach(function (b) {
-    b.addEventListener('click', function () { dIdx = +b.dataset.d; render(); });
+  $('button[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { tab = b.dataset.tab; render(); toTabs(); });
+  });
+  $('[data-gotab]').forEach(function (b) {
+    b.addEventListener('click', function () { tab = b.dataset.gotab; render(); toTabs(); });
+  });
+  $('[data-sort]').forEach(function (b) { b.addEventListener('click', function () { sortBy = b.dataset.sort; render(); }); });
+  $('[data-filter="beach"]').forEach(function (b) { b.addEventListener('click', function () { fBeach = !fBeach; render(); }); });
+  $('[data-filter="five"]').forEach(function (b) { b.addEventListener('click', function () { fFive = !fFive; render(); }); });
+  $('[data-reset]').forEach(function (b) { b.addEventListener('click', function () { fBeach = false; fFive = false; render(); }); });
+  $('[data-d]').forEach(function (b) { b.addEventListener('click', function () { dIdx = +b.dataset.d; render(); }); });
+
+  /* Zeilen: immer nur eine offen */
+  rows.forEach(function (r) {
+    r.addEventListener('toggle', function () {
+      if (!r.open) return;
+      rows.forEach(function (o) { if (o !== r && o.open) o.open = false; });
+      window.requestAnimationFrame(function () { r.scrollIntoView({ block: 'start' }); });
+    });
+  });
+
+  function openRow(id) {
+    var r = document.getElementById(id);
+    if (!r || !r.classList.contains('row')) return false;
+    if (r.hidden) { fBeach = false; fFive = false; tab = r.dataset.plan; render(); }
+    r.open = true;
+    return true;
+  }
+  $('.drow a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      if (openRow(id)) e.preventDefault();
+    });
   });
   render();
+  if (location.hash.length > 1) openRow(location.hash.slice(1));
+
+  /* Schwebender Knopf: zurueck zu Plan und Filter */
+  var fab = document.getElementById('fab');
+  function onScroll() { fab.hidden = window.scrollY < 700; }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  fab.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('tabs').scrollIntoView({ block: 'start' }); });
 
   /* Vollbild-Ansicht */
   var lb = document.getElementById('lb'), img = document.getElementById('lbimg'), cap = document.getElementById('lbcap');
-  var list = [], pos = 0, lastFocus = null;
+  var items = [], pos = 0, lastFocus = null;
   function itemsOf(btn) {
     var box = btn.closest('[data-gallery]');
     return $('.zoom', box).map(function (z) {
@@ -907,17 +754,17 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
     });
   }
   function show(i) {
-    pos = (i + list.length) % list.length;
-    var it = list[pos];
+    pos = (i + items.length) % items.length;
+    var it = items[pos];
     img.src = it.src; img.alt = it.alt; cap.innerHTML = it.cap;
     var maxW = Math.min(window.innerWidth - 24, Math.round(it.w * 1.7));
     img.style.width = maxW + 'px';
-    var many = list.length > 1;
+    var many = items.length > 1;
     lb.querySelector('.lb-prev').hidden = !many;
     lb.querySelector('.lb-next').hidden = !many;
   }
   function open(btn) {
-    list = itemsOf(btn);
+    items = itemsOf(btn);
     var all = $('.zoom', btn.closest('[data-gallery]'));
     lastFocus = btn;
     lb.hidden = false;
@@ -947,7 +794,7 @@ h2{font:800 clamp(30px,8vw,44px)/1.1 var(--font);color:var(--navy);letter-spacin
   lb.addEventListener('touchend', function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 50 && list.length > 1) show(pos + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50 && items.length > 1) show(pos + (dx < 0 ? 1 : -1));
   });
 })();
 
